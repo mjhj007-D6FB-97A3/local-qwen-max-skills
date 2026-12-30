@@ -1,19 +1,21 @@
 ---
 name: animation-studio
-description: Create and render finished animations with Max's Animation Studio — HTML/Canvas to MP4 via Claude, Antigravity animated SVG + MP4, and Bloodshot/AFTERLIGHT 3D title films with sound. Use when asked to make an animation, motion graphic, animated SVG, 3D title, or to drive Max's animation arms.
+description: Create and render finished animations, 3D pieces and pixel films with Max's Animation Studio — HTML/Canvas to MP4 via Claude (with readcheck-style QA), Antigravity animated SVG + MP4, Bloodshot/AFTERLIGHT 3D title films with sound, Bob 3D photoreal stills/orbits + GLB, and pixelcore pixel-art films MP4 + GIF. Use when asked to make an animation, motion graphic, animated SVG, 3D title, 3D render, pixel film, or to drive Max's animation arms.
 ---
 
-# Animation Studio — three arms
+# Animation Studio — five arms
 
-This skill preserves how Max's Animation Studio builds real, finished animations. There are three arms; pick the one that matches the request, or use Max's tools and let Max choose.
+This skill preserves how Max's Animation Studio builds real, finished animations and 3D pieces. There are five arms; pick the one that matches the request, or use Max's tools and let Max choose.
 
 | Arm | Best for | Output |
 |---|---|---|
 | **HTML/Canvas → MP4** | narrative 2D motion graphics, title sequences, illustrative shorts | 10 s default, 1920×1080, 30 fps, silent H.264 MP4 |
 | **Antigravity vector** | web-ready animated SVGs: heroes, logos, icons, illustrations | pure SVG + CSS animation **and** a 10 s 1080p30 MP4 render |
 | **Bloodshot 3D title** | cinematic 3D title / ident with sound | 4 s, 1920×1080, H.264 MP4 with stereo AAC audio (AFTERLIGHT engine) |
+| **Bob 3D** | photoreal product/object stills, still lifes, 3D orbits | 1280×800 PNG still **or** 3 s 800×500 24 fps MP4 orbit, plus a GLB model (Bob 1.4 path tracer; Claude writes the scene, local templates as fallback) |
+| **pixelcore** | lit layered pixel-art films and loops | 4–8 s 960×540 25 fps silent MP4 **plus a looping GIF** (pixelcore WebGL2 engine; Claude writes the scene, Canal Night palette templates as fallback) |
 
-In Max the arms are tools `create_animation`, `create_vector_animation`, `create_bloodshot_title`. For a DSH agent working directly, this skill includes scripts to render HTML/SVG, generate an animated SVG with Antigravity, and render an AFTERLIGHT title with Bloodshot.
+In Max the arms are tools `create_animation`, `create_vector_animation`, `create_bloodshot_title`, `create_3d_render` and `create_pixel_animation`. For a DSH agent working directly, this skill includes scripts to render HTML/SVG, generate an animated SVG with Antigravity, render an AFTERLIGHT title with Bloodshot, and drive the bundled Bob 3D and pixelcore runtimes. Details of the two newer arms (templates, env overrides, gotchas, QA) are in [references/studio-v2.md](references/studio-v2.md).
 
 ## Find the studio
 
@@ -111,25 +113,29 @@ ls -lh output.mp4
 
 ## Through Max (the app)
 
-Max (Local Qwen Max, Max mode) exposes the three arms as Ollama tools; the app runs the local model's tool loop, saves outputs to `~/Library/Application Support/Local Qwen Max/Animations/` (override `MAX_ANIM_OUT_DIR` for tests) and shows an artifact card:
+Max (Local Qwen Max, Max mode) exposes the five arms as Ollama tools; the app runs the local model's tool loop, saves outputs to `~/Library/Application Support/Local Qwen Max/Animations/` (override `MAX_ANIM_OUT_DIR` for tests) and shows an artifact card:
 
 - `create_animation` → `sources/MaxCore/AnimationStudio.swift`; Claude Opus low effort, 360 s timeout; contributor Claude.
 - `create_vector_animation` → `Sources/MaxCore/VectorStudio.swift`; Antigravity Pro; contributor Antigravity; SVGs and MP4s.
 - `create_bloodshot_title` → `Sources/MaxCore/BloodshotStudio.swift`; local Bloodshot; contributor none; MP4 with sound.
+- `create_3d_render` → `Sources/MaxCore/BobStudio.swift`; Claude writes a Bob-Pipe scene (low effort, 300 s timeout), Bob 1.4 renders locally; verified local studio templates (mug, vase, sculptural still) are the fallback when Claude is unavailable; contributor Claude or `Bob 1.4 local template`; PNG still or MP4 orbit + GLB companion.
+- `create_pixel_animation` → `Sources/MaxCore/PixelStudio.swift`; Claude writes a pixelcore `main.js`, validated by `node-run.mjs` + `preview.mjs` then captured by headless Chrome + ffmpeg; verified Canal Night template with night/dusk/dawn/ice palette is the fallback; contributor Claude or `pixelcore local template`; MP4 + GIF companion.
 
-`runMaxChat` has an explicit-arm nudge: if the user's message names one of these tools (or says Bloodshot/AFTERLIGHT, or Antigravity + SVG/vector), and the local model's first response does not call it, Max is nudged once so it cannot skip the arm or invent a path. `MAX_DEBUG_TOOLS=1` prints the tool calls/results. Smoke flags: `MAX_SMOKE=1` with `MAX_SMOKE_ANIMATION=1` (HTML arm; prompt names `create_animation`), `MAX_SMOKE_VECTOR_ARM=1`, `MAX_SMOKE_BLOODSHOT_ARM=1`.
+`runMaxChat` has an explicit-arm nudge: if the user's message names one of these tools (or says Bloodshot/AFTERLIGHT, Antigravity + SVG/vector, Bob/Bob 3D, or pixelcore/pixel film/pixel art), and the local model's first response does not call it, Max is nudged once so it cannot skip the arm or invent a path. `MAX_DEBUG_TOOLS=1` prints the tool calls/results. Smoke flags: `MAX_SMOKE=1` with `MAX_SMOKE_ANIMATION=1` (HTML arm; prompt names `create_animation`), `MAX_SMOKE_VECTOR_ARM=1`, `MAX_SMOKE_BLOODSHOT_ARM=1`.
 
 **To ask Max for an animation** (Max mode):
 - HTML: *"Make a 10-second animation. Use best tools available. Subject is yours to choose."* or *"Use create_animation to…"*
 - Vector: *"Use Antigravity to make an animated SVG hero about … titled '…'."*
 - Bloodshot: *"Use Bloodshot to make a 3D title film: title '…', caption '…', overline '…', quality fast."*
+- Bob: *"Use create_3d_render (Bob 3D) to make a 3D orbit film titled 'Jade Orbit': a jade ceramic sphere with a brass ring on a white marble plinth … Mode: orbit."* (or `mode: still` for a 1280×800 PNG)
+- pixelcore: *"Use create_pixel_animation (pixelcore) to make a 4-second pixel film titled 'Ember Canal': a lantern-lit narrowboat drifting under a stone bridge at sunset … Palette: dusk orange and violet."*
 
 ## Preserved work and references
 
-- Max-built samples: `dist/Thread Through the Grid - Max Animation.mp4` (HTML), `dist/Night Bloom - Max Vector.svg` + `.mp4` (Antigravity), `dist/Orca's Tide - Max Bloodshot Title.mp4` (Bloodshot).
+- Max-built samples: `dist/Thread Through the Grid - Max Animation.mp4` (HTML, Claude), `dist/Night Bloom - Max Vector.svg` + `.mp4` (Antigravity), `dist/Orca's Tide - Max Bloodshot Title.mp4` (Bloodshot), `dist/Morning Mug - Max 3D Still.png` (Bob, Claude-authored still), `dist/Jade Orbit - Max 3D Orbit.mp4` + `Jade Orbit - Max 3D Model.glb` (Bob, local template orbit), `dist/Ember Canal - Max Pixel Film.mp4` + `.gif` (pixelcore, dusk template).
 - Arm validation samples: `docs/antigravity/`, `docs/bloodshot/`; contact sheets in `docs/screenshots/`.
-- Source: `Sources/MaxCore/{AnimationStudio,VectorStudio,BloodshotStudio}.swift`, `Sources/MaxAnimRenderer/main.swift`, `Sources/LocalQwenMax/{AppState,SmokeRunner}.swift`.
-- Deeper notes: [references/three-arms.md](references/three-arms.md); tests: `Tests/MaxCoreTests/{AnimationStudioTests,StudioArmsTests,MagazineTests}.swift` (103 tests total, 5 opt-in live skipped by default).
+- Source: `Sources/MaxCore/{AnimationStudio,VectorStudio,BloodshotStudio,BobStudio,PixelStudio}.swift`, `Sources/MaxAnimRenderer/main.swift`, `Sources/LocalQwenMax/{AppState,SmokeRunner}.swift`.
+- Deeper notes: [references/three-arms.md](references/three-arms.md) (HTML, vector, Bloodshot) and [references/studio-v2.md](references/studio-v2.md) (Bob 3D, pixelcore, renderer QA, Claude auth sync); tests: `Tests/MaxCoreTests/{AnimationStudioTests,StudioArmsTests,BobStudioTests,PixelStudioTests,MagazineTests}.swift` (128 tests in the whole suite; 10 opt-in live checks skipped by default).
 - This skill is packaged as `dist/animation-studio.skill` by `Scripts/package-skill.sh` and installed into the workspace `.dsh/skills/` (and `~/.dsh/skills/` when writable).
 
 ## Studio Magazine and periodic review
@@ -143,7 +149,7 @@ python3 Scripts/review-magazine.py --sync     # validate, repackage skill, updat
 python3 Scripts/review-magazine.py --no-write # report only
 ```
 
-The review checks the three arms' source files, validates this skill (frontmatter, required files, executable scripts, workspace install matching source, `.skill` zip current, renderer helper, vendored AFTERLIGHT template), checks Kimi's Bloodshot skill and VoiceStudio, and checks the plugins (Kimi Cooperation, DSH Blender MCP, Antigravity Blender/CAD). It appends a dated section to `docs/MAGAZINE-REVIEW.md` and exits non-zero if anything needs attention.
+The review checks all five arms' source files and runtimes (Bob binary 1.4, pixelcore runtime/template/node/Chrome wrapper/ffmpeg), validates this skill (frontmatter, required files, executable scripts, workspace install matching source, `.skill` zip current, renderer helper, vendored AFTERLIGHT template), checks Kimi's Bloodshot skill and VoiceStudio, and checks the plugins (Kimi Cooperation, DSH Blender MCP, Antigravity Blender/CAD). It appends a dated section to `docs/MAGAZINE-REVIEW.md` and exits non-zero if anything needs attention.
 
 A scheduled monthly review runs on the 1st at 09:00 Europe/London in a new conversation (created 30 Dec 2026, first run 1 Jan 2027). It runs the review, reports what is ready, and adds newly verified skills or plugins to the magazine (e.g. Kimi's shapeshifting/morphing transitions when finished).
 

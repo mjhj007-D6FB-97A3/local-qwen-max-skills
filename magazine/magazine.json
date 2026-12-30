@@ -1,7 +1,7 @@
 {
   "title": "Studio Magazine",
   "subtitle": "Skills, plugins and arms ready for Max",
-  "lastReviewed": "2026-12-30T20:50:56Z",
+  "lastReviewed": "2026-12-30T22:35:42Z",
   "entries": [
     {
       "id": "arm-html",
@@ -46,11 +46,41 @@
       "path": "dist/Orca's Tide - Max Bloodshot Title.mp4"
     },
     {
+      "id": "arm-bob-3d",
+      "kind": "arm",
+      "name": "Bob 3D (photoreal still & orbit)",
+      "status": "ready",
+      "summary": "Real path-traced 3D from Bob 1.4: Max briefs, Claude authors a Bob-Pipe scene, Bob renders a photoreal 1280×800 still or a 3-second 800×500 24 fps orbiting film, plus a GLB model. Verified local studio templates (mug, vase, sculptural still) are the fallback when Claude is unavailable.",
+      "location": "Max built-in · create_3d_render",
+      "details": [
+        "Still: 1280×800 PNG + GLB · Orbit: 3 s · 800×500 · 24 fps MP4 + GLB",
+        "Render 4–17 s; Claude authoring ~60 s",
+        "GLB button on the card; Claude-off hides the arm"
+      ],
+      "path": "dist/Morning Mug - Max 3D Still.png",
+      "statusNote": "vendored Bob binary runs (bob-macos-arm64 1.4); local studio templates in BobStudio"
+    },
+    {
+      "id": "arm-pixelcore",
+      "kind": "arm",
+      "name": "pixelcore pixel film",
+      "status": "ready",
+      "summary": "Lit, layered pixel-art films from pixelcore v0.4 (zero-dependency WebGL2 engine): 4–8 s silent 960×540 25 fps MP4 plus a looping GIF, captured locally through headless Chrome. Claude writes the scene; a verified local Canal Night template (night/dusk/dawn/ice palette matched to the brief) is the fallback.",
+      "location": "Max built-in · create_pixel_animation",
+      "details": [
+        "4–8 s · 960×540 (480×270 ×2) · 25 fps · H.264 yuv420p + GIF",
+        "~20–30 s capture; ~1 min Claude authoring",
+        "GIF button on the card; Claude-off hides the arm"
+      ],
+      "path": "dist/Ember Canal - Max Pixel Film.mp4",
+      "statusNote": "pixelcore runtime present; Canal Night template present; vendored node present; chrome wrapper present; ffmpeg present; Chrome present"
+    },
+    {
       "id": "skill-animation-studio",
       "kind": "skill",
       "name": "animation-studio (our skill)",
       "status": "ready",
-      "summary": "The three arms packaged as a DSH skill: contracts, prompts, gotchas and working scripts for HTML/SVG rendering, Antigravity SVG generation and AFTERLIGHT titles.",
+      "summary": "The studio arms documented as a DSH skill: contracts, prompts, gotchas and working scripts for HTML/SVG rendering, Antigravity SVG generation, AFTERLIGHT titles, Bob 3D renders and pixelcore pixel films.",
       "location": "DSH skill · workspace .dsh/skills/animation-studio · dist/animation-studio.skill",
       "details": [
         "Installed in this workspace; portable .skill package",
@@ -114,7 +144,22 @@
         "Templates are design references, not fill-in-the-blank generators"
       ],
       "path": "skills/explainer-video/SKILL.md",
-      "statusNote": "workspace install matches source; portable .skill package current; node available (.trials/toolchain/node/bin/node); ffmpeg available (.trials/toolchain/bin/ffmpeg); Chrome present"
+      "statusNote": "workspace install matches source; portable .skill package current; node available (vendor/node/bin/node); ffmpeg available (vendor/bin/ffmpeg); Chrome present"
+    },
+    {
+      "id": "skill-pixelcore",
+      "kind": "skill",
+      "name": "pixelcore (pixel art, films, UI)",
+      "status": "ready",
+      "summary": "xikhar/pixelcore v0.4.0 (MIT) as a skill: 24 KB SKILL.md, 18 references and a bundled zero-dependency WebGL2 pixel-art engine with Node tools for planning, preview, capture and recording — for pixel films, loops, games, UI and stills.",
+      "location": "DSH skill · workspace .dsh/skills/pixelcore · dist/pixelcore.skill",
+      "details": [
+        "Verified: 6 s 960×540 25 fps MP4 + GIF in ~20 s; node preview ~2.2 s; bake 0.35 s",
+        "Runtime bundled: vendor/node, vendor/bin/chrome-nosandbox, vendor/bin/ffmpeg",
+        "Agent-authored JS per subject (not prompt-to-video); handover QA via round.mjs/readcheck"
+      ],
+      "path": "skills/pixelcore/SKILL.md",
+      "statusNote": "workspace install matches source; portable .skill package current; vendored node v22.24.0; vendored pixelcore runtime present; Canal Night template present; chrome-nosandbox wrapper present; Chrome present"
     },
     {
       "id": "plugin-kimi-cooperation",
