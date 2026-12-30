@@ -1,0 +1,20 @@
+{
+  "target": "../examples/max-contract/index.html",
+  "passed": true,
+  "aspects": {
+    "16:9": {
+      "passed": true,
+      "duration": 10,
+      "minPixelStd": 32.65,
+      "maxMotionDiff": 19.4,
+      "issues": []
+    },
+    "9:16": {
+      "passed": true,
+      "duration": 10,
+      "minPixelStd": 32.3,
+      "maxMotionDiff": 19.6,
+      "issues": []
+    }
+  }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Orbit</title>
+<style>
+html, body { margin: 0; background: #050812; overflow: hidden; }
+canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+(function () {
+  'use strict';
+  var c = document.getElementById('c');
+  var x = c.getContext('2d');
+  var W = 1920, H = 1080;
+  var stars = [];
+  var seed = 1234567;
+  function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  for (var i = 0; i < 140; i++) {
+    stars.push({ x: rnd() * W, y: rnd() * H, r: 0.8 + rnd() * 2.2, p: rnd() * 6.283, a: 0.25 + rnd() * 0.55 });
+  }
+  function ease(u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function ramp(t, a, b) { return ease(clamp01((t - a) / (b - a))); }
+
+  window.__seek = function (t) {
+    t = Math.max(0, Math.min(10, t));
+    var g = x.createRadialGradient(960, 500, 40, 960, 540, 1150);
+    g.addColorStop(0, '#152147'); g.addColorStop(0.55, '#0a1029'); g.addColorStop(1, '#04060f');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+    // stars breathe very slowly
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var a = s.a * (0.55 + 0.45 * Math.sin(t * 0.9 + s.p));
+      x.globalAlpha = a; x.fillStyle = '#dfe9ff';
+      x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.2832); x.fill();
+    }
+    x.globalAlpha = 1;
+
+    // rings
+    x.save(); x.translate(960, 540);
+    for (var k = 0; k < 4; k++) {
+      var r = 210 + k * 58 + Math.sin(t * 0.8 + k * 0.7) * 6;
+      x.strokeStyle = 'rgba(120, 190, 255, ' + (0.26 - k * 0.045) + ')';
+      x.lineWidth = 1.6;
+      x.beginPath(); x.arc(0, 0, r, 0, 6.2832); x.stroke();
+    }
+    // orbiters
+    for (var j = 0; j < 3; j++) {
+      var ang = t * (0.55 + j * 0.14) + j * 2.094 + 0.5;
+      var rad = 268 + j * 58;
+      var ox = Math.cos(ang) * rad, oy = Math.sin(ang) * rad * 0.62;
+      var og = x.createRadialGradient(ox, oy, 0, ox, oy, 34);
+      og.addColorStop(0, 'rgba(255, 214, 140, 0.95)'); og.addColorStop(1, 'rgba(255, 190, 100, 0)');
+      x.fillStyle = og; x.beginPath(); x.arc(ox, oy, 34, 0, 6.2832); x.fill();
+      x.fillStyle = '#ffe9bd'; x.beginPath(); x.arc(ox, oy, 7.5, 0, 6.2832); x.fill();
+    }
+    // central body
+    var pulse = 0.92 + 0.08 * Math.sin(t * 2.1);
+    var cg = x.createRadialGradient(-22, -26, 8, 0, 0, 150 * pulse);
+    cg.addColorStop(0, '#fff6e2'); cg.addColorStop(0.3, '#ffd18a'); cg.addColorStop(0.66, '#e88e58'); cg.addColorStop(1, '#7a2f33');
+    x.fillStyle = cg; x.beginPath(); x.arc(0, 0, 128 * pulse, 0, 6.2832); x.fill();
+    var halo = x.createRadialGradient(0, 0, 120, 0, 0, 360);
+    halo.addColorStop(0, 'rgba(255, 180, 110, 0.28)'); halo.addColorStop(1, 'rgba(255, 170, 90, 0)');
+    x.fillStyle = halo; x.beginPath(); x.arc(0, 0, 360, 0, 6.2832); x.fill();
+    x.restore();
+
+    // horizon haze
+    var hz = x.createLinearGradient(0, 840, 0, 1080);
+    hz.addColorStop(0, 'rgba(4, 7, 20, 0)'); hz.addColorStop(1, 'rgba(4, 7, 20, 0.94)');
+    x.fillStyle = hz; x.fillRect(0, 840, W, 240);
+
+    // title
+    var ta = ramp(t, 0.5, 1.6) * (1 - ramp(t, 8.7, 9.7));
+    var ty = 150 - 14 * (1 - ramp(t, 0.5, 1.6));
+    x.globalAlpha = ta; x.fillStyle = '#eef2ff';
+    x.font = '500 96px "Avenir Next", "Helvetica Neue", sans-serif';
+    x.textAlign = 'center'; x.fillText('O R B I T', 960, ty);
+    x.globalAlpha = ta * 0.8; x.fillStyle = '#b9c8ee';
+    x.font = '400 26px "Avenir Next", "Helvetica Neue", sans-serif';
+    x.fillText('a small system, turning', 960, ty + 52);
+    x.textAlign = 'left'; x.globalAlpha = 1;
+  };
+  window.__seek(0);
+})();
+</script>
+</body>
+</html>

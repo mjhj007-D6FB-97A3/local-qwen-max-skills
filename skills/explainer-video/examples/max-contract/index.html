@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Max · One Contract, Every Frame</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { TAU, clamp, lerp, smoothstep, Easing, createRng, springStagger } from "/core/runtime/motion.js";
+
+const DUR = 10;
+const stage = new ExplainerStage({
+  id: "max-contract",
+  title: "Max · One Contract, Every Frame",
+  duration: DUR,
+  fps: 30,
+  bg: "#0A0E1A",
+  chapters: [
+    { start: 0, end: 3.05, title: "Idea" },
+    { start: 3.05, end: 7.0, title: "Contract" },
+    { start: 7.0, end: 10, title: "Command" },
+  ],
+  events: [
+    { t: 0.2, sfx: "whoosh" }, { t: 1.1, sfx: "data_tick" },
+    { t: 3.35, sfx: "pop" }, { t: 3.5, sfx: "pop" }, { t: 3.65, sfx: "pop" },
+    { t: 7.05, sfx: "riser" }, { t: 9.2, sfx: "chime" },
+  ],
+});
+
+const ink = "#0A0E1A";
+const cream = "#F7F1E3";
+const amber = "#FFB02E";
+const teal = "#35D0C0";
+const coral = "#FF5D5D";
+const muted = "rgba(247,241,227,0.64)";
+const hair = "rgba(247,241,227,0.13)";
+const F_SERIF = 'Georgia, "Times New Roman", serif';
+const F_SANS = 'Inter, -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif';
+const F_MONO = '"SF Mono", Menlo, Consolas, "Courier New", monospace';
+
+const rng = createRng(1337);
+const particles = Array.from({ length: 64 }, () => ({
+  x: rng(), y: rng(), r: 0.8 + rng() * 2.0, sp: 6 + rng() * 16, ph: rng() * TAU,
+  c: rng() < 0.22 ? amber : rng() < 0.45 ? teal : cream,
+}));
+const grainRng = createRng(77);
+const gridJitter = Array.from({ length: 600 }, () => grainRng() * 0.8 + 0.6);
+
+function background(st, t) {
+  const { ctx, W, H } = st;
+  ctx.fillStyle = ink;
+  ctx.fillRect(0, 0, W, H);
+
+  // Warm + cool drifting glows
+  const gx = W * (0.74 + 0.05 * Math.sin(t * 0.35));
+  const gy = H * (0.34 + 0.05 * Math.cos(t * 0.28));
+  let g = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.62);
+  g.addColorStop(0, "rgba(255,176,46,0.16)");
+  g.addColorStop(0.45, "rgba(255,93,93,0.05)");
+  g.addColorStop(1, "rgba(10,14,26,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  g = ctx.createRadialGradient(W * 0.12, H * 0.86, 0, W * 0.12, H * 0.86, Math.max(W, H) * 0.5);
+  g.addColorStop(0, "rgba(53,208,192,0.11)");
+  g.addColorStop(1, "rgba(10,14,26,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // Dot grid
+  const step = W > H ? 52 : 44;
+  ctx.save();
+  for (let y = 28, j = 0; y < H; y += step, j++) {
+    for (let x = 28, k = 0; x < W; x += step, k++) {
+      ctx.globalAlpha = 0.05 + 0.035 * gridJitter[(j * 17 + k * 7) % gridJitter.length];
+      ctx.fillStyle = cream;
+      ctx.beginPath();
+      ctx.arc(x, y, 1.1, 0, TAU);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+
+  // Drifting embers
+  ctx.save();
+  for (const p of particles) {
+    const yy = ((p.y * (H + 80) - t * p.sp) % (H + 80) + (H + 80)) % (H + 80) - 40;
+    const xx = p.x * W + Math.sin(t * 0.6 + p.ph) * 16;
+    ctx.globalAlpha = 0.18 + 0.16 * (0.5 + 0.5 * Math.sin(t * 1.3 + p.ph));
+    ctx.fillStyle = p.c;
+    ctx.beginPath();
+    ctx.arc(xx, yy, p.r, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Film vignette
+  const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.34, W / 2, H / 2, Math.max(W, H) * 0.78);
+  vg.addColorStop(0, "rgba(0,0,0,0)");
+  vg.addColorStop(1, "rgba(0,0,0,0.55)");
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function actOne(st, t, P) {
+  const a = smoothstep(0.0, 0.45, t) * (1 - smoothstep(2.72, 3.05, t));
+  if (a <= 0.001) return;
+  const { W } = st;
+  const x = P ? 80 : 104;
+  const p = clamp((t - 0.25) / 2.35);
+  const ease = Easing.easeOutCubic(p);
+  const slide = (1 - ease) * (P ? 46 : 64);
+
+  st.useCamera({ zoom: 1 + 0.045 * ease, x: -(P ? 14 : 28) * ease, t }, (ctx) => {
+    // Vertical accent rule
+    ctx.save();
+    ctx.globalAlpha = a * 0.9;
+    ctx.fillStyle = amber;
+    roundRect(ctx, x - (P ? 28 : 40), P ? 556 : 390, 6, P ? 470 : 330, 3);
+    ctx.fill();
+    ctx.restore();
+
+    if (P) {
+      st.drawText("Your idea,", x + slide * 0.4, 740, {
+        size: 118, weight: 700, style: "italic", family: F_SERIF, color: cream, alpha: a, maxWidth: 920, role: "headline",
+      });
+      st.drawText("rendered in", x + slide * 0.7, 900, {
+        size: 122, weight: 800, family: F_SANS, color: cream, alpha: a, maxWidth: 920, role: "headline",
+      });
+      st.drawText("code.", x + slide, 1060, {
+        size: 122, weight: 800, family: F_SANS, color: amber, alpha: a, maxWidth: 920, role: "headline",
+      });
+      // Sweep line under the last word
+      const sw = ease * 300;
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = teal;
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x, 1094);
+      ctx.lineTo(x + sw, 1094);
+      ctx.stroke();
+      ctx.restore();
+      st.drawText("DETERMINISTIC FRAME-BY-FRAME MOTION", x, 1250, {
+        size: 22, weight: 700, family: F_MONO, color: teal, alpha: a * smoothstep(0.7, 1.3, t), letterSpacing: 4, maxWidth: 920, role: "kicker",
+      });
+    } else {
+      st.drawText("Your idea,", x + slide * 0.4, 512, {
+        size: 148, weight: 700, style: "italic", family: F_SERIF, color: cream, alpha: a, maxWidth: 1500, role: "headline",
+      });
+      st.drawText("rendered in code.", x + slide, 688, {
+        size: 152, weight: 800, family: F_SANS, color: cream, alpha: a, maxWidth: 1650, role: "headline",
+      });
+      // Sweep underline
+      const sw = ease * 1040;
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = amber;
+      ctx.lineWidth = 7;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x, 726);
+      ctx.lineTo(x + sw, 726);
+      ctx.stroke();
+      ctx.restore();
+      // Kicker row
+      const ka = a * smoothstep(0.8, 1.4, t);
+      st.drawText("DETERMINISTIC FRAME-BY-FRAME MOTION", x, 842, {
+        size: 25, weight: 700, family: F_MONO, color: teal, alpha: ka, letterSpacing: 6, maxWidth: 900, role: "kicker",
+      });
+      st.drawText("30 FPS  ·  1920 × 1080  ·  ZERO KEYS", W - 104, 842, {
+        size: 25, weight: 600, family: F_MONO, color: muted, alpha: ka, align: "right", letterSpacing: 4, maxWidth: 720, role: "kicker",
+      });
+    }
+  });
+}
+
+// --- Motifs drawn inside the three cards -----------------------------------
+function motifHTML(ctx, x, y, w, h, t, a) {
+  ctx.save();
+  ctx.globalAlpha = a;
+  const bw = w;
+  // window chrome bar
+  ctx.fillStyle = "rgba(247,241,227,0.08)";
+  roundRect(ctx, x, y, bw, 28, 8); ctx.fill();
+  [amber, teal, coral].forEach((c, i) => {
+    ctx.fillStyle = c; ctx.globalAlpha = a * 0.85;
+    ctx.beginPath(); ctx.arc(x + 18 + i * 16, y + 14, 4, 0, TAU); ctx.fill();
+  });
+  ctx.globalAlpha = a;
+  // hero block
+  ctx.fillStyle = "rgba(255,176,46,0.28)";
+  roundRect(ctx, x, y + 44, bw * (0.45 + 0.4 * Easing.easeOutCubic(clamp((t - 3.55) / 0.7))), 54, 10); ctx.fill();
+  ctx.fillStyle = "rgba(255,176,46,0.75)";
+  roundRect(ctx, x, y + 44, 8, 54, 4); ctx.fill();
+  // text rows
+  for (let i = 0; i < 3; i++) {
+    const p = Easing.easeOutCubic(clamp((t - 3.7 - i * 0.12) / 0.55));
+    ctx.fillStyle = "rgba(247,241,227,0.22)";
+    roundRect(ctx, x, y + 116 + i * 24, bw * (0.34 + 0.42 * p) * (i === 2 ? 0.7 : 1), 10, 5); ctx.fill();
+  }
+  // two side-by-side cards
+  const p2 = Easing.easeOutCubic(clamp((t - 4.0) / 0.55));
+  ctx.strokeStyle = "rgba(53,208,192,0.55)";
+  ctx.lineWidth = 2;
+  roundRect(ctx, x, y + 196, bw * 0.46, 46 + 24 * p2, 8); ctx.stroke();
+  ctx.strokeStyle = "rgba(247,241,227,0.22)";
+  roundRect(ctx, x + bw * 0.54, y + 196, bw * 0.46, 46 + 24 * p2, 8); ctx.stroke();
+  ctx.restore();
+}
+
+function motifCanvas(ctx, x, y, w, h, t, a) {
+  ctx.save();
+  ctx.globalAlpha = a;
+  const n = 9, gap = 12, bw = (w - gap * (n - 1)) / n;
+  const base = y + h;
+  // baseline
+  ctx.strokeStyle = "rgba(247,241,227,0.2)";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x + w, base); ctx.stroke();
+  for (let i = 0; i < n; i++) {
+    const local = clamp((t - 3.6 - i * 0.07) / 0.85);
+    const grow = Easing.easeOutBack(local, 1.15);
+    const target = (0.22 + 0.7 * Math.abs(Math.sin(i * 1.31 + 0.6))) * h;
+    const bh = Math.max(3, target * grow * (0.92 + 0.08 * Math.sin(t * 2.1 + i)));
+    ctx.fillStyle = i === 5 ? amber : i === 2 || i === 7 ? coral : "rgba(53,208,192,0.82)";
+    roundRect(ctx, x + i * (bw + gap), base - bh, bw, bh, 5);
+    ctx.fill();
+  }
+  // moving scan marker
+  const mx = x + w * ((t * 0.17) % 1);
+  ctx.fillStyle = "rgba(247,241,227,0.75)";
+  ctx.fillRect(mx, y - 8, 2, h + 12);
+  ctx.restore();
+}
+
+function motifThree(ctx, x, y, w, h, t, a) {
+  ctx.save();
+  ctx.globalAlpha = a;
+  const cx = x + w / 2, cy = y + h / 2;
+  const R = Math.min(w, h) * 0.34;
+  const rx = 0.65 + 0.45 * Math.sin(t * 0.9);
+  const ry = 0.35 + 0.5 * Math.sin(t * 0.7 + 1.1);
+  const rot = (p) => {
+    let [px, py, pz] = p;
+    // rotate X
+    let ty = py * Math.cos(rx) - pz * Math.sin(rx);
+    let tz = py * Math.sin(rx) + pz * Math.cos(rx);
+    py = ty; pz = tz;
+    // rotate Y
+    let tx = px * Math.cos(ry) - pz * Math.sin(ry);
+    tz = px * Math.sin(ry) + pz * Math.cos(ry);
+    px = tx; pz = tz;
+    const s = (1.6 / (2.6 - pz * 0.42));
+    return [cx + px * R * s, cy + py * R * s, pz];
+  };
+  const V = [];
+  for (let i = 0; i < 8; i++) {
+    V.push(rot([(i & 1) ? 1 : -1, (i & 2) ? 1 : -1, (i & 4) ? 1 : -1]));
+  }
+  const E = [[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+  E.forEach(([i, j], k) => {
+    const front = (V[i][2] + V[j][2]) / 2 > 0;
+    ctx.strokeStyle = k % 4 === 0 ? "rgba(255,176,46,0.9)" : front ? "rgba(247,241,227,0.72)" : "rgba(53,208,192,0.42)";
+    ctx.lineWidth = front ? 3 : 1.6;
+    ctx.beginPath();
+    ctx.moveTo(V[i][0], V[i][1]);
+    ctx.lineTo(V[j][0], V[j][1]);
+    ctx.stroke();
+  });
+  V.forEach((v) => {
+    ctx.fillStyle = v[2] > 0 ? amber : teal;
+    ctx.beginPath(); ctx.arc(v[0], v[1], v[2] > 0 ? 3.4 : 2.2, 0, TAU); ctx.fill();
+  });
+  // orbit ring hint
+  ctx.strokeStyle = "rgba(247,241,227,0.12)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.ellipse(cx, cy, R * 1.5, R * 0.42, -0.25, 0, TAU); ctx.stroke();
+  ctx.restore();
+}
+
+const CARDS = [
+  { num: "01", title: "HTML", tag: "structure & copy", foot: "index.html", motif: motifHTML },
+  { num: "02", title: "Canvas 2D", tag: "clean vector frames", foot: "draw(ctx, t)", motif: motifCanvas },
+  { num: "03", title: "JavaScript", tag: "one seek(t) per frame", foot: "window.__seek(t)", motif: motifThree },
+];
+
+function actTwo(st, t, P) {
+  const a = smoothstep(3.1, 3.42, t) * (1 - smoothstep(6.72, 6.98, t));
+  if (a <= 0.001) return;
+  const { ctx } = st;
+  const x = P ? 80 : 104;
+  const ease = Easing.easeOutCubic(clamp((t - 3.1) / 2.4));
+  st.useCamera({ zoom: 1 + 0.018 * ease, x: -10 * ease, t }, (c) => {
+    // Header
+    st.drawText("One contract.", x, P ? 292 : 224, {
+      size: P ? 72 : 82, weight: 800, family: F_SANS, color: cream, alpha: a, maxWidth: P ? 920 : 1200, role: "headline",
+    });
+    st.drawText("Every frame is a pure function of t.", x + (P ? 0 : 560), P ? 364 : 264, {
+      size: P ? 28 : 30, weight: 500, family: F_SANS, color: muted, alpha: a * smoothstep(3.35, 3.8, t), maxWidth: P ? 920 : 1000, role: "body",
+    });
+
+    const cardW = P ? 920 : 520;
+    const cardH = P ? 400 : 470;
+    const ys = P ? [440, 862, 1284] : [350, 350, 350];
+    const xs = P ? [x, x, x] : [x, x + 560, x + 1120];
+
+    CARDS.forEach((card, i) => {
+      const sp = springStagger(t, i, 3.34, 0.11, { stiffness: 210, damping: 21 });
+      const ca = a * clamp((t - 3.34 - i * 0.11) / 0.28);
+      if (ca <= 0.001) return;
+      const cx = xs[i];
+      const cy = ys[i] + (1 - sp) * 44;
+      const sc = 0.94 + 0.06 * sp;
+
+      ctx.save();
+      ctx.translate(cx + cardW / 2, cy + cardH / 2);
+      ctx.scale(sc, sc);
+      ctx.translate(-cardW / 2, -cardH / 2);
+      ctx.globalAlpha = ca;
+
+      // card body
+      ctx.fillStyle = "rgba(18,24,40,0.86)";
+      roundRect(ctx, 0, 0, cardW, cardH, 26);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(247,241,227,0.14)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      // accent tick
+      ctx.fillStyle = i === 0 ? amber : i === 1 ? teal : coral;
+      roundRect(ctx, 36, 0, 72, 5, 2.5);
+      ctx.fill();
+      // soft inner glow
+      const cg = ctx.createRadialGradient(cardW * 0.8, 0, 0, cardW * 0.8, 0, cardW * 0.9);
+      cg.addColorStop(0, i === 0 ? "rgba(255,176,46,0.10)" : i === 1 ? "rgba(53,208,192,0.10)" : "rgba(255,93,93,0.10)");
+      cg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = cg;
+      roundRect(ctx, 0, 0, cardW, cardH, 26);
+      ctx.fill();
+
+      // number
+      st.drawText(card.num, 40, 62, {
+        size: 26, weight: 700, family: F_MONO, color: i === 0 ? amber : i === 1 ? teal : coral, alpha: ca, letterSpacing: 3, role: "index",
+      });
+      // title
+      st.drawText(card.title, 40, 128, {
+        size: P ? 50 : 52, weight: 800, family: F_SANS, color: cream, alpha: ca, maxWidth: cardW - 80, role: "card-title",
+      });
+      // tagline
+      st.drawText(card.tag, 40, 168, {
+        size: 23, weight: 500, family: F_SANS, color: muted, alpha: ca, maxWidth: cardW - 80, role: "card-tag",
+      });
+
+      // motif area
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(40, 196, cardW - 80, P ? 132 : 200);
+      ctx.clip();
+      card.motif(ctx, 40, 206, cardW - 80, P ? 110 : 180, t, ca);
+      ctx.restore();
+
+      // footer rule + mono label
+      ctx.strokeStyle = hair;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(40, cardH - 58);
+      ctx.lineTo(cardW - 40, cardH - 58);
+      ctx.stroke();
+      st.drawText(card.foot, 40, cardH - 28, {
+        size: 21, weight: 600, family: F_MONO, color: "rgba(247,241,227,0.72)", alpha: ca, letterSpacing: 1, role: "card-foot",
+      });
+      // status dot
+      ctx.fillStyle = teal;
+      ctx.beginPath();
+      ctx.arc(cardW - 48, cardH - 35, 5, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    });
+  });
+}
+
+function actThree(st, t, P) {
+  const a = smoothstep(7.0, 7.42, t);
+  if (a <= 0.001) return;
+  const { ctx } = st;
+  const x = P ? 80 : 104;
+  const ease = Easing.easeOutCubic(clamp((t - 7.0) / 2.2));
+  st.useCamera({ zoom: 1 + 0.03 * ease, x: 0, y: 0, t }, () => {
+    const rise = (1 - ease) * 36;
+    if (P) {
+      st.drawText("133", x, 618 + rise, {
+        size: 206, weight: 800, family: F_SANS, color: cream, alpha: a, maxWidth: 920, role: "headline",
+      });
+      st.drawText("templates.", x, 800 + rise, {
+        size: 136, weight: 800, family: F_SANS, color: teal, alpha: a, maxWidth: 920, role: "headline",
+      });
+      st.drawText("One command.", x, 966 + rise, {
+        size: 136, weight: 800, family: F_SANS, color: amber, alpha: a, maxWidth: 920, role: "headline",
+      });
+      ring(st, 540, 1290, 168, t, a);
+      st.drawText("code → frames → MP4", 540, 1530, {
+        size: 29, weight: 700, family: F_MONO, color: cream, alpha: a * smoothstep(7.5, 8.0, t), align: "center", maxWidth: 900, role: "body",
+      });
+      st.drawText("No keys. No cloud. Just t.", x, 1640, {
+        size: 32, weight: 600, family: F_SERIF, style: "italic", color: muted, alpha: a * smoothstep(7.6, 8.2, t), maxWidth: 920, role: "footer",
+      });
+    } else {
+      st.drawText("133", x, 446 + rise, {
+        size: 218, weight: 800, family: F_SANS, color: cream, alpha: a, maxWidth: 620, role: "headline",
+      });
+      st.drawText("templates.", x, 606 + rise, {
+        size: 142, weight: 800, family: F_SANS, color: teal, alpha: a, maxWidth: 900, role: "headline",
+      });
+      st.drawText("One command.", x, 792 + rise, {
+        size: 142, weight: 800, family: F_SANS, color: amber, alpha: a, maxWidth: 1080, role: "headline",
+      });
+      ring(st, 1470, 500, 158, t, a);
+      st.drawText("code → frames → MP4", 1470, 726, {
+        size: 29, weight: 700, family: F_MONO, color: cream, alpha: a * smoothstep(7.5, 8.0, t), align: "center", maxWidth: 560, role: "body",
+      });
+      st.drawText("No keys. No cloud. Just t.", x, 906, {
+        size: 36, weight: 600, family: F_SERIF, style: "italic", color: muted, alpha: a * smoothstep(7.6, 8.2, t), maxWidth: 1000, role: "footer",
+      });
+    }
+  });
+}
+
+function ring(st, cx, cy, R, t, a) {
+  const { ctx } = st;
+  const prog = Easing.easeInOutCubic(clamp((t - 7.35) / 1.85));
+  ctx.save();
+  ctx.globalAlpha = a;
+  // track
+  ctx.strokeStyle = "rgba(247,241,227,0.13)";
+  ctx.lineWidth = 16;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+  // tick marks
+  for (let i = 0; i < 48; i++) {
+    const ang = (i / 48) * TAU - Math.PI / 2;
+    const on = i / 48 <= prog;
+    ctx.strokeStyle = on ? "rgba(255,176,46,0.85)" : "rgba(247,241,227,0.18)";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(ang) * (R + 22), cy + Math.sin(ang) * (R + 22));
+    ctx.lineTo(cx + Math.cos(ang) * (R + 32), cy + Math.sin(ang) * (R + 32));
+    ctx.stroke();
+  }
+  // progress arc
+  const grd = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+  grd.addColorStop(0, amber);
+  grd.addColorStop(1, coral);
+  ctx.strokeStyle = grd;
+  ctx.lineWidth = 16;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + prog * TAU);
+  ctx.stroke();
+  // glow dot at head
+  const ang = -Math.PI / 2 + prog * TAU;
+  ctx.fillStyle = cream;
+  ctx.beginPath();
+  ctx.arc(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R, 9, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+  st.drawText(`${Math.round(prog * 100)}%`, cx, cy + 2, {
+    size: R * 0.44, weight: 800, family: F_SANS, color: cream, alpha: a, align: "center", baseline: "middle", maxWidth: R * 1.3, role: "stat",
+  });
+}
+
+stage.start((t, st) => {
+  const P = st.isPortrait;
+  background(st, t);
+  actOne(st, t, P);
+  actTwo(st, t, P);
+  actThree(st, t, P);
+  st.drawChapterRail(t, st.meta.chapters, {
+    accent: amber, textColor: "rgba(247,241,227,0.55)", activeTextColor: cream,
+  });
+});
+</script>
+</body>
+</html>

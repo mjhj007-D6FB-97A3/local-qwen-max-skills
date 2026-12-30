@@ -1,0 +1,876 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Night Bloom">
+  <style><![CDATA[
+    svg {
+      background: #080314;
+      shape-rendering: geometricPrecision;
+      text-rendering: geometricPrecision;
+    }
+
+    .orbit-node {
+      transform-origin: 0px 0px;
+      animation: orbit-fly 5s linear infinite;
+      will-change: transform;
+    }
+    .vis-f {
+      animation: vis-front 5s steps(1, end) infinite;
+      will-change: opacity;
+    }
+    .vis-b {
+      animation: vis-back 5s steps(1, end) infinite;
+      will-change: opacity;
+    }
+
+    @keyframes vis-front {
+      0% { opacity: 1; }
+      33.333% { opacity: 0; }
+      83.333% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    @keyframes vis-back {
+      0% { opacity: 0; }
+      33.333% { opacity: 1; }
+      83.333% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes orbit-fly {
+      0%      { transform: translate(125px, 110.8px) rotate(163.5deg) scale(1.11); }
+      4.167%  { transform: translate(64.7px, 123.6px) rotate(172.2deg) scale(1.13); }
+      8.333%  { transform: translate(0px, 128px) rotate(180deg) scale(1.14); }
+      12.5%   { transform: translate(-64.7px, 123.6px) rotate(187.8deg) scale(1.13); }
+      16.667% { transform: translate(-125px, 110.8px) rotate(196.5deg) scale(1.11); }
+      20.833% { transform: translate(-176.8px, 90.5px) rotate(207.1deg) scale(1.07); }
+      25%     { transform: translate(-216.5px, 64px) rotate(221.6deg) scale(1.02); }
+      29.167% { transform: translate(-241.5px, 33.1px) rotate(242.4deg) scale(0.96); }
+      33.333% { transform: translate(-250px, 0px) rotate(270deg) scale(0.90); }
+      37.5%   { transform: translate(-241.5px, -33.1px) rotate(297.6deg) scale(0.84); }
+      41.667% { transform: translate(-216.5px, -64px) rotate(318.4deg) scale(0.78); }
+      45.833% { transform: translate(-176.8px, -90.5px) rotate(332.9deg) scale(0.73); }
+      50%     { transform: translate(-125px, -110.8px) rotate(343.5deg) scale(0.69); }
+      54.167% { transform: translate(-64.7px, -123.6px) rotate(352.2deg) scale(0.67); }
+      58.333% { transform: translate(0px, -128px) rotate(360deg) scale(0.66); }
+      62.5%   { transform: translate(64.7px, -123.6px) rotate(367.8deg) scale(0.67); }
+      66.667% { transform: translate(125px, -110.8px) rotate(376.5deg) scale(0.69); }
+      70.833% { transform: translate(176.8px, -90.5px) rotate(387.1deg) scale(0.73); }
+      75%     { transform: translate(216.5px, -64px) rotate(401.6deg) scale(0.78); }
+      79.167% { transform: translate(241.5px, -33.1px) rotate(422.4deg) scale(0.84); }
+      83.333% { transform: translate(250px, 0px) rotate(450deg) scale(0.90); }
+      87.5%   { transform: translate(241.5px, 33.1px) rotate(477.6deg) scale(0.96); }
+      91.667% { transform: translate(216.5px, 64px) rotate(498.4deg) scale(1.02); }
+      95.833% { transform: translate(176.8px, 90.5px) rotate(512.9deg) scale(1.07); }
+      100%    { transform: translate(125px, 110.8px) rotate(523.5deg) scale(1.11); }
+    }
+
+    .d1  { animation-delay: -4.96s; }
+    .d2  { animation-delay: -4.91s; }
+    .d3  { animation-delay: -4.85s; }
+    .d4  { animation-delay: -4.79s; }
+    .d5  { animation-delay: -4.72s; }
+    .d6  { animation-delay: -4.64s; }
+    .d7  { animation-delay: -4.56s; }
+    .d8  { animation-delay: -4.48s; }
+    .d9  { animation-delay: -4.39s; }
+    .d10 { animation-delay: -4.30s; }
+    .d11 { animation-delay: -4.20s; }
+    .d12 { animation-delay: -4.10s; }
+    .d13 { animation-delay: -3.99s; }
+    .d14 { animation-delay: -3.88s; }
+
+    .wing-l {
+      transform-origin: 2px -2px;
+      animation: flutter-l 0.25s ease-in-out infinite;
+    }
+    .wing-r {
+      transform-origin: 2px 2px;
+      animation: flutter-r 0.25s ease-in-out infinite;
+    }
+    @keyframes flutter-l {
+      0%, 100% { transform: rotate(-16deg) scaleY(1); }
+      50% { transform: rotate(22deg) scaleY(0.55); }
+    }
+    @keyframes flutter-r {
+      0%, 100% { transform: rotate(16deg) scaleY(1); }
+      50% { transform: rotate(-22deg) scaleY(0.55); }
+    }
+
+    .lantern-pulse {
+      transform-origin: -8px 0px;
+      animation: pulse-gold 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-gold {
+      0%, 100% { opacity: 0.92; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.16); }
+    }
+
+    .bloom-breathe {
+      transform-origin: 0px 0px;
+      animation: bloom-swell 5s ease-in-out infinite;
+    }
+    @keyframes bloom-swell {
+      0%, 100% { transform: rotate(-8deg) scale(1); }
+      50% { transform: rotate(-6.8deg) scale(1.028); }
+    }
+
+    .petal-back-sway {
+      transform-origin: 0px 0px;
+      animation: sway-outer 5s ease-in-out infinite;
+    }
+    @keyframes sway-outer {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.032) rotate(0.9deg); }
+    }
+
+    .petal-mid-sway {
+      transform-origin: 0px 0px;
+      animation: sway-mid 5s ease-in-out infinite;
+    }
+    @keyframes sway-mid {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      45% { transform: scale(1.022) rotate(-1.1deg); }
+    }
+
+    .petal-front-sway {
+      transform-origin: 0px 26px;
+      animation: sway-front 5s ease-in-out infinite;
+    }
+    @keyframes sway-front {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.018); }
+    }
+
+    .stamen-glow {
+      transform-origin: 0px 0px;
+      animation: core-glow 5s ease-in-out infinite;
+    }
+    @keyframes core-glow {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      18% { opacity: 1; transform: scale(1.05); }
+      58% { opacity: 0.78; transform: scale(0.98); }
+    }
+
+    .front-light {
+      animation: light-front 5s ease-in-out infinite;
+    }
+    @keyframes light-front {
+      0% { opacity: 0.52; transform: translate(42px, 34px); }
+      10% { opacity: 0.68; transform: translate(0px, 40px); }
+      28% { opacity: 0.28; transform: translate(-54px, 16px); }
+      50% { opacity: 0.04; transform: translate(-30px, -18px); }
+      78% { opacity: 0.14; transform: translate(62px, -8px); }
+      92% { opacity: 0.48; transform: translate(58px, 22px); }
+      100% { opacity: 0.52; transform: translate(42px, 34px); }
+    }
+
+    .back-light {
+      animation: light-back 5s ease-in-out infinite;
+    }
+    @keyframes light-back {
+      0%, 100% { opacity: 0.18; transform: translate(22px, 10px) scale(0.96); }
+      35% { opacity: 0.24; transform: translate(-52px, -22px) scale(1); }
+      58% { opacity: 0.58; transform: translate(0px, -48px) scale(1.12); }
+      82% { opacity: 0.26; transform: translate(56px, -10px) scale(1.02); }
+    }
+
+    .ripple {
+      transform-origin: 0px 0px;
+      animation: expand-ring 5s ease-out infinite;
+    }
+    .r2 { animation-delay: -1.667s; }
+    .r3 { animation-delay: -3.333s; }
+    @keyframes expand-ring {
+      0% { opacity: 0; transform: scale(0.45); }
+      12% { opacity: 0.24; }
+      70% { opacity: 0.08; }
+      100% { opacity: 0; transform: scale(1.62); }
+    }
+
+    .leaf-a { transform-origin: 615px 525px; animation: breeze-a 5s ease-in-out infinite; }
+    .leaf-b { transform-origin: 610px 585px; animation: breeze-b 5s ease-in-out infinite; }
+    .leaf-c { transform-origin: 622px 540px; animation: breeze-c 5s ease-in-out infinite; }
+    .leaf-d { transform-origin: 626px 605px; animation: breeze-d 5s ease-in-out infinite; }
+    .leaf-e { transform-origin: 598px 475px; animation: breeze-e 5s ease-in-out infinite; }
+    .bud-sway { transform-origin: 622px 508px; animation: breeze-bud 5s ease-in-out infinite; }
+
+    @keyframes breeze-a { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-1.8deg); } }
+    @keyframes breeze-b { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-1.1deg); } }
+    @keyframes breeze-c { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.7deg); } }
+    @keyframes breeze-d { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.2deg); } }
+    @keyframes breeze-e { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2.2deg); } }
+    @keyframes breeze-bud { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.1deg); } }
+
+    .dew-glint {
+      transform-origin: 21px 60px;
+      animation: glint 2.5s ease-in-out infinite;
+    }
+    @keyframes glint {
+      0%, 100% { opacity: 0.45; transform: scale(0.75); }
+      30% { opacity: 1; transform: scale(1.25); }
+      65% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .mist-drift-1 { animation: drift-1 5s ease-in-out infinite; }
+    .mist-drift-2 { animation: drift-2 5s ease-in-out infinite; }
+    @keyframes drift-1 { 0%, 100% { transform: translateX(0px); opacity: 0.36; } 50% { transform: translateX(26px); opacity: 0.52; } }
+    @keyframes drift-2 { 0%, 100% { transform: translateX(0px); opacity: 0.24; } 50% { transform: translateX(-22px); opacity: 0.38; } }
+
+    .mote {
+      animation: float-mote 5s ease-in-out infinite;
+    }
+    @keyframes float-mote {
+      0% { opacity: 0; transform: translate(0px, 16px) scale(0.7); }
+      25% { opacity: 0.82; }
+      75% { opacity: 0.72; }
+      100% { opacity: 0; transform: translate(8px, -22px) scale(1.1); }
+    }
+
+    .star-twinkle { animation: twinkle 2.5s ease-in-out infinite; }
+    .star-twinkle-slow { animation: twinkle 5s ease-in-out infinite; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.88; }
+    }
+
+    .orbit-trace {
+      animation: trace-breathe 5s ease-in-out infinite;
+    }
+    @keyframes trace-breathe {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.26; }
+    }
+
+    .title-group {
+      animation: title-reveal 5s ease-in-out infinite;
+    }
+    @keyframes title-reveal {
+      0% { opacity: 0.80; transform: translateY(5px); }
+      18% { opacity: 1; transform: translateY(0px); }
+      82% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0.80; transform: translateY(5px); }
+    }
+
+    .rule-line {
+      transform-origin: 90px 161px;
+      animation: rule-breathe 5s ease-in-out infinite;
+    }
+    @keyframes rule-breathe {
+      0% { opacity: 0.55; transform: scaleX(0.76); }
+      22% { opacity: 0.92; transform: scaleX(1); }
+      80% { opacity: 0.92; transform: scaleX(1); }
+      100% { opacity: 0.55; transform: scaleX(0.76); }
+    }
+
+    .caption-group {
+      animation: cap-reveal 5s ease-in-out infinite;
+    }
+    @keyframes cap-reveal {
+      0% { opacity: 0.62; transform: translateY(4px); }
+      26% { opacity: 0.98; transform: translateY(0px); }
+      80% { opacity: 0.98; transform: translateY(0px); }
+      100% { opacity: 0.62; transform: translateY(4px); }
+    }
+
+    .m-1  { animation-delay: -0.3s; }
+    .m-2  { animation-delay: -1.1s; }
+    .m-3  { animation-delay: -1.8s; }
+    .m-4  { animation-delay: -2.4s; }
+    .m-5  { animation-delay: -3.2s; }
+    .m-6  { animation-delay: -3.9s; }
+    .m-7  { animation-delay: -4.4s; }
+    .m-8  { animation-delay: -0.7s; }
+    .m-9  { animation-delay: -2.9s; }
+    .m-10 { animation-delay: -1.4s; }
+    .m-11 { animation-delay: -4.1s; }
+    .m-12 { animation-delay: -2.1s; }
+    .m-13 { animation-delay: -3.5s; }
+    .m-14 { animation-delay: -0.9s; }
+    .m-15 { animation-delay: -4.7s; }
+    .m-16 { animation-delay: -1.6s; }
+  ]]></style>
+
+  <defs>
+    <radialGradient id="skyBase" cx="56%" cy="46%" r="74%">
+      <stop offset="0%" stop-color="#2c174d"/>
+      <stop offset="30%" stop-color="#1b0d35"/>
+      <stop offset="68%" stop-color="#0d061d"/>
+      <stop offset="100%" stop-color="#05020d"/>
+    </radialGradient>
+
+    <radialGradient id="nebulaLeft" cx="22%" cy="24%" r="48%">
+      <stop offset="0%" stop-color="#2d174d" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#180a30" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#080314" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="nebulaWarm" cx="53%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#6e4b3f" stop-opacity="0.34"/>
+      <stop offset="36%" stop-color="#3e1e5a" stop-opacity="0.28"/>
+      <stop offset="72%" stop-color="#1c0d36" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080314" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="mistWash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5b347d" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#2d164c" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#100622" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="52%" cy="48%" r="72%">
+      <stop offset="58%" stop-color="#05020d" stop-opacity="0"/>
+      <stop offset="86%" stop-color="#04010a" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#020006" stop-opacity="0.82"/>
+    </radialGradient>
+
+    <radialGradient id="bloomBackGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7e2b2" stop-opacity="0.34"/>
+      <stop offset="28%" stop-color="#b78de0" stop-opacity="0.22"/>
+      <stop offset="62%" stop-color="#4e2978" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#190b30" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="warmScatter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe08d" stop-opacity="0.72"/>
+      <stop offset="35%" stop-color="#f4b14b" stop-opacity="0.26"/>
+      <stop offset="72%" stop-color="#9c5530" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#401a18" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="fireflyHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95"/>
+      <stop offset="18%" stop-color="#ffd96c" stop-opacity="0.65"/>
+      <stop offset="46%" stop-color="#f2a732" stop-opacity="0.22"/>
+      <stop offset="78%" stop-color="#945020" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#5a2614" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="lanternCore" cx="52%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#fff1ab"/>
+      <stop offset="74%" stop-color="#ffbe3d"/>
+      <stop offset="100%" stop-color="#e07e18" stop-opacity="0.85"/>
+    </radialGradient>
+
+    <radialGradient id="trailOrb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3be" stop-opacity="0.92"/>
+      <stop offset="38%" stop-color="#ffd061" stop-opacity="0.50"/>
+      <stop offset="78%" stop-color="#e3922d" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#b55d1c" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="moteGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff6cc"/>
+      <stop offset="40%" stop-color="#f6c761" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#e69e2c" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="motePearl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbf7ff"/>
+      <stop offset="45%" stop-color="#c9b4eb" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7c56a8" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="sepalGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#271240"/>
+      <stop offset="42%" stop-color="#4e2d6e"/>
+      <stop offset="78%" stop-color="#87669e"/>
+      <stop offset="100%" stop-color="#cab3d8"/>
+    </linearGradient>
+
+    <linearGradient id="petalBackTop" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#624d86"/>
+      <stop offset="28%" stop-color="#afa0c7"/>
+      <stop offset="68%" stop-color="#ece5f4"/>
+      <stop offset="100%" stop-color="#fffcf5"/>
+    </linearGradient>
+
+    <linearGradient id="petalBackSideL" x1="100%" y1="65%" x2="0%" y2="15%">
+      <stop offset="0%" stop-color="#5d4880"/>
+      <stop offset="32%" stop-color="#b4a6ce"/>
+      <stop offset="74%" stop-color="#ebe4f3"/>
+      <stop offset="100%" stop-color="#fffdf8"/>
+    </linearGradient>
+
+    <linearGradient id="petalBackSideR" x1="0%" y1="65%" x2="100%" y2="15%">
+      <stop offset="0%" stop-color="#644f82"/>
+      <stop offset="32%" stop-color="#bfb0d4"/>
+      <stop offset="72%" stop-color="#f2ebf5"/>
+      <stop offset="100%" stop-color="#fffaf0"/>
+    </linearGradient>
+
+    <linearGradient id="petalMid" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#8f759c"/>
+      <stop offset="24%" stop-color="#dcd0e6"/>
+      <stop offset="62%" stop-color="#f7f2f8"/>
+      <stop offset="100%" stop-color="#fffef9"/>
+    </linearGradient>
+
+    <linearGradient id="petalFront" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf5"/>
+      <stop offset="22%" stop-color="#f2ebf4"/>
+      <stop offset="58%" stop-color="#b8a6cd"/>
+      <stop offset="100%" stop-color="#4e356d"/>
+    </linearGradient>
+
+    <linearGradient id="petalFrontLip" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="28%" stop-color="#e5dcef"/>
+      <stop offset="66%" stop-color="#9882b5"/>
+      <stop offset="100%" stop-color="#3c2257"/>
+    </linearGradient>
+
+    <radialGradient id="cupThroat" cx="50%" cy="62%" r="58%">
+      <stop offset="0%" stop-color="#ffdfa0"/>
+      <stop offset="28%" stop-color="#ca8c3b"/>
+      <stop offset="56%" stop-color="#5d2c4d"/>
+      <stop offset="86%" stop-color="#2c123d"/>
+      <stop offset="100%" stop-color="#1b0a2a"/>
+    </radialGradient>
+
+    <radialGradient id="stamenHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3bd" stop-opacity="0.88"/>
+      <stop offset="35%" stop-color="#f8be4c" stop-opacity="0.42"/>
+      <stop offset="72%" stop-color="#c47435" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#54223a" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#604178"/>
+      <stop offset="28%" stop-color="#2f1947"/>
+      <stop offset="72%" stop-color="#140926"/>
+      <stop offset="100%" stop-color="#3a2352"/>
+    </linearGradient>
+
+    <linearGradient id="leafGradL" x1="100%" y1="20%" x2="0%" y2="80%">
+      <stop offset="0%" stop-color="#3b2059"/>
+      <stop offset="38%" stop-color="#21103b"/>
+      <stop offset="84%" stop-color="#110722"/>
+      <stop offset="100%" stop-color="#090315"/>
+    </linearGradient>
+
+    <linearGradient id="leafGradR" x1="0%" y1="20%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#44255f"/>
+      <stop offset="36%" stop-color="#24113f"/>
+      <stop offset="82%" stop-color="#120724"/>
+      <stop offset="100%" stop-color="#090315"/>
+    </linearGradient>
+
+    <linearGradient id="budGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3a2055"/>
+      <stop offset="38%" stop-color="#9e87b8"/>
+      <stop offset="75%" stop-color="#ece3f3"/>
+      <stop offset="100%" stop-color="#fff8e8"/>
+    </linearGradient>
+
+    <linearGradient id="titleFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="58%" stop-color="#f4eef9"/>
+      <stop offset="100%" stop-color="#cbb7e0"/>
+    </linearGradient>
+
+    <linearGradient id="ruleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8d47b" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#e9bd62" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#d6a54f" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="orbitGradBack" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#d9c6f0" stop-opacity="0.06"/>
+      <stop offset="32%" stop-color="#f4d083" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#ffe7a6" stop-opacity="0.52"/>
+      <stop offset="68%" stop-color="#f4d083" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#d9c6f0" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <linearGradient id="orbitGradFront" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#e7d4fa" stop-opacity="0.08"/>
+      <stop offset="28%" stop-color="#f7ce74" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#fff0bd" stop-opacity="0.65"/>
+      <stop offset="72%" stop-color="#f7ce74" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#e7d4fa" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.92"/>
+      <stop offset="58%" stop-color="#f6d899" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#d6b3eb" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <filter id="fireflyBlur" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="3.8"/>
+    </filter>
+    <filter id="titleGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="5.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softSilhouette" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+
+    <g id="fireflySprite">
+      <circle cx="-8" cy="0" r="34" fill="url(#fireflyHalo)"/>
+      <circle cx="-8" cy="0" r="14" fill="#ffcf59" opacity="0.45" filter="url(#fireflyBlur)"/>
+      <g class="wing-l">
+        <path d="M2,-1 C-3,-10 -12,-14 -19,-11 C-23,-9 -21,-3 -13,-1 C-7,0 -2,0 2,-1 Z" fill="url(#wingGrad)" stroke="#fff7df" stroke-width="0.45" stroke-opacity="0.7"/>
+        <path d="M1,-1 C-4,-6 -10,-9 -16,-8" fill="none" stroke="#fff7e2" stroke-width="0.35" stroke-opacity="0.5"/>
+      </g>
+      <g class="wing-r">
+        <path d="M2,1 C-3,10 -12,14 -19,11 C-23,9 -21,3 -13,1 C-7,0 -2,0 2,1 Z" fill="url(#wingGrad)" stroke="#fff7df" stroke-width="0.45" stroke-opacity="0.7"/>
+        <path d="M1,1 C-4,6 -10,9 -16,8" fill="none" stroke="#fff7e2" stroke-width="0.35" stroke-opacity="0.5"/>
+      </g>
+      <ellipse cx="4.5" cy="0" rx="3.4" ry="2.2" fill="#3a1e16"/>
+      <circle cx="8.2" cy="0" r="1.75" fill="#2a140f"/>
+      <path d="M9.4,-0.8 Q12.8,-3.2 14.8,-2.2" fill="none" stroke="#d8a258" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+      <path d="M9.4,0.8 Q12.8,3.2 14.8,2.2" fill="none" stroke="#d8a258" stroke-width="0.5" stroke-linecap="round" opacity="0.75"/>
+      <ellipse cx="-2.2" cy="0" rx="5.2" ry="2.6" fill="#5e321a"/>
+      <g class="lantern-pulse">
+        <ellipse cx="-8.2" cy="0" rx="5.6" ry="3.3" fill="url(#lanternCore)"/>
+        <circle cx="-8.6" cy="0" r="2.2" fill="#ffffff" opacity="0.95"/>
+      </g>
+    </g>
+
+    <g id="trailRibbonSet">
+      <g class="orbit-node d1"><circle cx="-6" cy="0" r="11" fill="url(#trailOrb)" opacity="0.72"/></g>
+      <g class="orbit-node d2"><circle cx="-6" cy="0" r="9.5" fill="url(#trailOrb)" opacity="0.62"/><circle cx="-4" cy="-6" r="1.2" fill="#fff3c7" opacity="0.68"/></g>
+      <g class="orbit-node d3"><circle cx="-6" cy="0" r="8.2" fill="url(#trailOrb)" opacity="0.52"/><circle cx="-3" cy="5.5" r="0.95" fill="#ffd978" opacity="0.6"/></g>
+      <g class="orbit-node d4"><circle cx="-6" cy="0" r="7.2" fill="url(#trailOrb)" opacity="0.44"/></g>
+      <g class="orbit-node d5"><circle cx="-6" cy="0" r="6.4" fill="url(#trailOrb)" opacity="0.37"/><circle cx="-5" cy="-7" r="1.05" fill="#ffe9a6" opacity="0.52"/></g>
+      <g class="orbit-node d6"><circle cx="-6" cy="0" r="5.6" fill="url(#trailOrb)" opacity="0.31"/></g>
+      <g class="orbit-node d7"><circle cx="-6" cy="0" r="5.0" fill="url(#trailOrb)" opacity="0.26"/><circle cx="-4" cy="6.8" r="0.9" fill="#ffd870" opacity="0.44"/></g>
+      <g class="orbit-node d8"><circle cx="-6" cy="0" r="4.4" fill="url(#trailOrb)" opacity="0.22"/></g>
+      <g class="orbit-node d9"><circle cx="-6" cy="0" r="3.9" fill="url(#trailOrb)" opacity="0.18"/><circle cx="-3" cy="-5.2" r="0.8" fill="#fff4d1" opacity="0.36"/></g>
+      <g class="orbit-node d10"><circle cx="-6" cy="0" r="3.4" fill="url(#trailOrb)" opacity="0.15"/></g>
+      <g class="orbit-node d11"><circle cx="-6" cy="0" r="3.0" fill="url(#trailOrb)" opacity="0.12"/><circle cx="-5" cy="4.8" r="0.7" fill="#ffd878" opacity="0.28"/></g>
+      <g class="orbit-node d12"><circle cx="-6" cy="0" r="2.6" fill="url(#trailOrb)" opacity="0.09"/></g>
+      <g class="orbit-node d13"><circle cx="-6" cy="0" r="2.2" fill="url(#trailOrb)" opacity="0.07"/></g>
+      <g class="orbit-node d14"><circle cx="-6" cy="0" r="1.8" fill="url(#trailOrb)" opacity="0.05"/></g>
+    </g>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#skyBase)"/>
+  <rect width="1200" height="675" fill="url(#nebulaLeft)"/>
+  <rect width="1200" height="675" fill="url(#nebulaWarm)"/>
+
+  <g opacity="0.9">
+    <ellipse class="mist-drift-1" cx="460" cy="470" rx="430" ry="120" fill="url(#mistWash)"/>
+    <ellipse class="mist-drift-2" cx="820" cy="240" rx="380" ry="135" fill="url(#mistWash)"/>
+    <ellipse class="mist-drift-1" cx="650" cy="590" rx="520" ry="110" fill="url(#mistWash)"/>
+  </g>
+
+  <g>
+    <circle class="star-twinkle" cx="142" cy="318" r="1.1" fill="#e6dcf8"/>
+    <circle class="star-twinkle-slow m-4" cx="256" cy="282" r="1.35" fill="#fff2ce"/>
+    <circle class="star-twinkle m-2" cx="318" cy="412" r="0.9" fill="#d4c0f0"/>
+    <circle class="star-twinkle-slow m-8" cx="468" cy="112" r="1.15" fill="#f7e8ff"/>
+    <circle class="star-twinkle m-5" cx="548" cy="84" r="1.0" fill="#ffeab8"/>
+    <circle class="star-twinkle-slow m-1" cx="688" cy="64" r="1.25" fill="#dfd2f7"/>
+    <circle class="star-twinkle m-9" cx="774" cy="118" r="1.05" fill="#fff2cf"/>
+    <circle class="star-twinkle-slow m-3" cx="892" cy="88" r="1.4" fill="#ebe1fa"/>
+    <circle class="star-twinkle m-6" cx="984" cy="146" r="1.0" fill="#ffe7ad"/>
+    <circle class="star-twinkle-slow m-11" cx="1092" cy="96" r="1.2" fill="#e3d5f8"/>
+    <circle class="star-twinkle m-7" cx="1124" cy="218" r="0.95" fill="#efe6ff"/>
+    <circle class="star-twinkle-slow m-12" cx="1038" cy="312" r="1.15" fill="#ffebc0"/>
+    <circle class="star-twinkle m-13" cx="192" cy="468" r="1.0" fill="#d5c0f2"/>
+    <circle class="star-twinkle-slow m-10" cx="112" cy="542" r="1.1" fill="#e5d9fa"/>
+    <circle class="star-twinkle m-14" cx="932" cy="416" r="0.9" fill="#ffe3a3"/>
+    <circle class="star-twinkle-slow m-15" cx="1068" cy="492" r="1.1" fill="#ded0f7"/>
+  </g>
+
+  <g opacity="0.22" fill="#1b0c34">
+    <path d="M1110,695 C1098,580 1120,468 1178,364 C1148,472 1142,578 1158,695 Z"/>
+    <path d="M1068,695 C1060,602 1032,520 976,456 C1026,526 1036,608 1034,695 Z"/>
+    <path d="M150,695 C172,620 218,564 292,528 C222,574 196,628 192,695 Z"/>
+    <path d="M242,695 C234,638 202,592 152,560 C198,598 214,644 214,695 Z"/>
+  </g>
+
+  <g transform="translate(635, 326)">
+    <ellipse cx="0" cy="0" rx="285" ry="255" fill="url(#bloomBackGlow)"/>
+    <circle class="ripple" cx="0" cy="0" r="165" fill="none" stroke="#cfb9ec" stroke-width="0.9"/>
+    <circle class="ripple r2" cx="0" cy="0" r="165" fill="none" stroke="#f5d287" stroke-width="0.8"/>
+    <circle class="ripple r3" cx="0" cy="0" r="165" fill="none" stroke="#d5c2f0" stroke-width="0.7"/>
+    <ellipse class="back-light" cx="0" cy="-12" rx="185" ry="155" fill="url(#warmScatter)"/>
+  </g>
+
+  <g transform="translate(635, 316) rotate(-15)">
+    <path class="orbit-trace" d="M -250 0 A 250 128 0 0 1 250 0" fill="none" stroke="url(#orbitGradBack)" stroke-width="1.15" stroke-dasharray="4 7"/>
+    <g class="vis-b">
+      <g class="orbit-node">
+        <use href="#fireflySprite"/>
+      </g>
+    </g>
+    <g class="vis-b d1"><g class="orbit-node d1"><circle cx="-6" cy="0" r="11" fill="url(#trailOrb)" opacity="0.65"/></g></g>
+    <g class="vis-b d2"><g class="orbit-node d2"><circle cx="-6" cy="0" r="9.5" fill="url(#trailOrb)" opacity="0.56"/><circle cx="-4" cy="-6" r="1.2" fill="#fff3c7" opacity="0.62"/></g></g>
+    <g class="vis-b d3"><g class="orbit-node d3"><circle cx="-6" cy="0" r="8.2" fill="url(#trailOrb)" opacity="0.48"/><circle cx="-3" cy="5.5" r="0.95" fill="#ffd978" opacity="0.54"/></g></g>
+    <g class="vis-b d4"><g class="orbit-node d4"><circle cx="-6" cy="0" r="7.2" fill="url(#trailOrb)" opacity="0.40"/></g></g>
+    <g class="vis-b d5"><g class="orbit-node d5"><circle cx="-6" cy="0" r="6.4" fill="url(#trailOrb)" opacity="0.33"/><circle cx="-5" cy="-7" r="1.0" fill="#ffe9a6" opacity="0.46"/></g></g>
+    <g class="vis-b d6"><g class="orbit-node d6"><circle cx="-6" cy="0" r="5.6" fill="url(#trailOrb)" opacity="0.28"/></g></g>
+    <g class="vis-b d7"><g class="orbit-node d7"><circle cx="-6" cy="0" r="5.0" fill="url(#trailOrb)" opacity="0.23"/><circle cx="-4" cy="6.8" r="0.85" fill="#ffd870" opacity="0.38"/></g></g>
+    <g class="vis-b d8"><g class="orbit-node d8"><circle cx="-6" cy="0" r="4.4" fill="url(#trailOrb)" opacity="0.19"/></g></g>
+    <g class="vis-b d9"><g class="orbit-node d9"><circle cx="-6" cy="0" r="3.9" fill="url(#trailOrb)" opacity="0.16"/><circle cx="-3" cy="-5.2" r="0.75" fill="#fff4d1" opacity="0.32"/></g></g>
+    <g class="vis-b d10"><g class="orbit-node d10"><circle cx="-6" cy="0" r="3.4" fill="url(#trailOrb)" opacity="0.13"/></g></g>
+    <g class="vis-b d11"><g class="orbit-node d11"><circle cx="-6" cy="0" r="3.0" fill="url(#trailOrb)" opacity="0.10"/></g></g>
+    <g class="vis-b d12"><g class="orbit-node d12"><circle cx="-6" cy="0" r="2.6" fill="url(#trailOrb)" opacity="0.08"/></g></g>
+    <g class="vis-b d13"><g class="orbit-node d13"><circle cx="-6" cy="0" r="2.2" fill="url(#trailOrb)" opacity="0.06"/></g></g>
+    <g class="vis-b d14"><g class="orbit-node d14"><circle cx="-6" cy="0" r="1.8" fill="url(#trailOrb)" opacity="0.04"/></g></g>
+  </g>
+
+  <g>
+    <g class="leaf-e">
+      <path d="M598,478 C554,462 508,468 468,496 C508,488 552,486 594,496 Z" fill="url(#leafGradL)" stroke="#705292" stroke-width="0.75" stroke-opacity="0.42"/>
+      <path d="M595,486 C554,476 512,478 474,493" fill="none" stroke="#a68ac4" stroke-width="0.65" stroke-opacity="0.34"/>
+    </g>
+
+    <path d="M625,402 C614,474 606,522 612,582 C617,628 628,660 638,695 L616,695 C604,658 594,622 592,578 C590,518 600,468 614,398 Z" fill="url(#stemGrad)"/>
+    <path d="M618,402 C606,472 597,522 601,580 C604,624 613,658 622,695" fill="none" stroke="#9977b8" stroke-width="1.15" stroke-opacity="0.46"/>
+    <path d="M626,406 C618,468 612,516 616,574" fill="none" stroke="#f0c77c" stroke-width="0.9" stroke-opacity="0.28"/>
+
+    <g class="bud-sway">
+      <path d="M619,508 C658,492 706,480 748,464 C762,458 770,450 778,442 L782,448 C774,457 764,466 750,472 C708,488 660,502 620,518 Z" fill="url(#stemGrad)"/>
+      <path d="M622,509 C660,494 708,482 749,465" fill="none" stroke="#9f7fbd" stroke-width="0.9" stroke-opacity="0.45"/>
+      <g transform="translate(778, 444) rotate(36)">
+        <path d="M-2,14 C-14,0 -13,-24 0,-40 C13,-24 14,0 2,14 Z" fill="url(#budGrad)" stroke="#fff3da" stroke-width="0.7" stroke-opacity="0.5"/>
+        <path d="M-1,14 C-8,-2 -6,-20 0,-36 C6,-20 8,-2 1,14 Z" fill="#fffaf0" opacity="0.52"/>
+        <path d="M-4,16 C-12,8 -14,-6 -8,-18 C-4,-6 -3,4 -2,16 Z" fill="#3a2055" stroke="#8563a3" stroke-width="0.6" stroke-opacity="0.45"/>
+        <path d="M4,16 C12,8 14,-6 8,-18 C4,-6 3,4 2,16 Z" fill="#3a2055" stroke="#8563a3" stroke-width="0.6" stroke-opacity="0.45"/>
+        <path d="M-6,12 C-3,18 3,18 6,12 L4,21 C2,24 -2,24 -4,21 Z" fill="#2d1545"/>
+        <circle cx="0" cy="-39" r="2.2" fill="#ffe7ad" opacity="0.75"/>
+      </g>
+    </g>
+
+    <g class="leaf-a">
+      <path d="M614,528 C550,516 462,516 384,548 C344,565 318,590 298,622 C336,600 378,582 430,572 C498,558 558,556 612,550 Z" fill="url(#leafGradL)" stroke="#7c5ca0" stroke-width="0.9" stroke-opacity="0.46"/>
+      <path d="M608,536 C530,530 442,538 344,584" fill="none" stroke="#9b7eb9" stroke-width="0.95" stroke-opacity="0.34"/>
+      <path d="M598,530 C534,518 456,520 388,547" fill="none" stroke="#e4c890" stroke-width="0.85" stroke-opacity="0.28"/>
+    </g>
+
+    <g class="leaf-c">
+      <path d="M622,542 C688,524 776,518 854,542 C896,555 928,580 950,612 C906,590 858,578 804,572 C736,564 676,564 624,562 Z" fill="url(#leafGradR)" stroke="#8864ab" stroke-width="0.9" stroke-opacity="0.46"/>
+      <path d="M626,549 C708,538 796,542 894,578" fill="none" stroke="#a688c2" stroke-width="0.95" stroke-opacity="0.34"/>
+      <path d="M634,540 C698,524 782,520 854,543" fill="none" stroke="#f0d08a" stroke-width="0.9" stroke-opacity="0.32"/>
+    </g>
+
+    <g class="leaf-b">
+      <path d="M610,592 C540,592 466,612 406,658 L382,684 L486,684 C528,656 572,638 614,626 Z" fill="url(#leafGradL)" stroke="#624683" stroke-width="0.8" stroke-opacity="0.4"/>
+      <path d="M604,602 C538,610 472,632 414,672" fill="none" stroke="#8b6ea8" stroke-width="0.85" stroke-opacity="0.26"/>
+    </g>
+
+    <g class="leaf-d">
+      <path d="M626,608 C694,602 770,618 836,660 L868,684 L758,684 C716,658 672,642 624,634 Z" fill="url(#leafGradR)" stroke="#6f4f90" stroke-width="0.8" stroke-opacity="0.4"/>
+      <path d="M632,616 C698,618 766,638 828,674" fill="none" stroke="#997ab6" stroke-width="0.85" stroke-opacity="0.26"/>
+    </g>
+  </g>
+
+  <g transform="translate(635, 326)">
+    <g class="bloom-breathe">
+      <g>
+        <path d="M-24,78 C-14,104 -8,118 -4,132 C0,118 8,104 20,76 Z" fill="#291240"/>
+        <path d="M-30,66 C-18,90 18,90 32,64 C18,102 -18,104 -30,66 Z" fill="#3a1c57" stroke="#755391" stroke-width="0.7" stroke-opacity="0.45"/>
+        <path d="M-40,56 C-28,86 -10,98 0,104 C12,96 28,82 40,54 Z" fill="#2d1546"/>
+      </g>
+
+      <g class="petal-back-sway">
+        <path d="M-8,-14 C-18,-68 -14,-124 -2,-158 C8,-122 14,-68 8,-14 Z" fill="url(#sepalGrad)" opacity="0.88"/>
+        <path d="M-20,-10 C-66,-56 -112,-96 -148,-108 C-108,-78 -62,-36 -18,-2 Z" fill="url(#sepalGrad)" opacity="0.85"/>
+        <path d="M20,-10 C68,-54 114,-92 152,-102 C112,-72 66,-34 18,-2 Z" fill="url(#sepalGrad)" opacity="0.85"/>
+        <path d="M-22,2 C-86,-16 -140,-18 -182,-2 C-138,4 -82,12 -20,16 Z" fill="url(#sepalGrad)" opacity="0.88"/>
+        <path d="M22,2 C86,-16 142,-18 184,-4 C138,6 82,12 20,16 Z" fill="url(#sepalGrad)" opacity="0.88"/>
+        <path d="M-18,18 C-74,34 -124,62 -156,92 C-112,72 -62,50 -10,32 Z" fill="url(#sepalGrad)" opacity="0.82"/>
+        <path d="M18,18 C76,34 126,60 158,90 C112,70 62,48 10,32 Z" fill="url(#sepalGrad)" opacity="0.82"/>
+
+        <path d="M-24,-6 C-34,-54 -28,-108 -2,-136 C24,-108 32,-56 22,-6 Z" fill="url(#petalBackTop)" stroke="#fffdf7" stroke-width="0.9" stroke-opacity="0.52"/>
+        <path d="M-2,-128 C-5,-86 -4,-44 -1,-8" fill="none" stroke="#9e8abf" stroke-width="0.8" stroke-opacity="0.34"/>
+        <path d="M-11,-104 C-14,-70 -12,-38 -6,-10" fill="none" stroke="#a693c4" stroke-width="0.6" stroke-opacity="0.24"/>
+        <path d="M9,-102 C12,-68 10,-36 5,-10" fill="none" stroke="#a693c4" stroke-width="0.6" stroke-opacity="0.24"/>
+
+        <path d="M-16,-2 C-58,-28 -96,-72 -112,-96 C-72,-92 -32,-68 -8,-22 Z" fill="url(#petalBackSideL)" stroke="#fffdf8" stroke-width="0.85" stroke-opacity="0.48"/>
+        <path d="M-104,-90 C-66,-68 -36,-42 -14,-12" fill="none" stroke="#9c88be" stroke-width="0.7" stroke-opacity="0.28"/>
+
+        <path d="M16,-2 C58,-28 98,-70 116,-92 C74,-90 34,-66 8,-22 Z" fill="url(#petalBackSideR)" stroke="#fff9eb" stroke-width="0.85" stroke-opacity="0.5"/>
+        <path d="M108,-86 C68,-64 38,-40 14,-12" fill="none" stroke="#a890be" stroke-width="0.7" stroke-opacity="0.28"/>
+
+        <path d="M-14,14 C-68,18 -124,6 -160,-20 C-122,-54 -68,-46 -12,-8 Z" fill="url(#petalBackSideL)" stroke="#fffdf8" stroke-width="0.9" stroke-opacity="0.52"/>
+        <path d="M-150,-18 C-102,-24 -56,-14 -16,2" fill="none" stroke="#9c88be" stroke-width="0.75" stroke-opacity="0.3"/>
+        <path d="M-124,-34 C-86,-34 -50,-22 -16,-4" fill="none" stroke="#ab98c9" stroke-width="0.55" stroke-opacity="0.22"/>
+
+        <path d="M14,14 C68,18 124,4 162,-22 C122,-56 68,-46 12,-8 Z" fill="url(#petalBackSideR)" stroke="#fff8e8" stroke-width="0.9" stroke-opacity="0.54"/>
+        <path d="M152,-20 C102,-24 56,-14 16,2" fill="none" stroke="#aa91be" stroke-width="0.75" stroke-opacity="0.3"/>
+        <path d="M124,-34 C86,-34 50,-22 16,-4" fill="none" stroke="#b9a0c7" stroke-width="0.55" stroke-opacity="0.22"/>
+
+        <path d="M-12,20 C-56,52 -106,64 -138,56 C-122,22 -76,-2 -18,2 Z" fill="url(#petalBackSideL)" stroke="#f6effc" stroke-width="0.85" stroke-opacity="0.45"/>
+        <path d="M-128,52 C-92,38 -54,24 -18,12" fill="none" stroke="#9681b8" stroke-width="0.7" stroke-opacity="0.28"/>
+
+        <path d="M12,20 C58,52 108,64 140,54 C122,20 76,-2 18,2 Z" fill="url(#petalBackSideR)" stroke="#fff6e3" stroke-width="0.85" stroke-opacity="0.48"/>
+        <path d="M130,50 C92,36 54,24 18,12" fill="none" stroke="#a68db8" stroke-width="0.7" stroke-opacity="0.28"/>
+      </g>
+
+      <g class="petal-mid-sway">
+        <path d="M-18,10 C-52,-22 -74,-58 -76,-84 C-44,-78 -16,-50 0,-6 Z" fill="url(#petalMid)" stroke="#fffef9" stroke-width="0.95" stroke-opacity="0.62"/>
+        <path d="M-68,-74 C-44,-48 -24,-26 -10,0" fill="none" stroke="#a690be" stroke-width="0.65" stroke-opacity="0.28"/>
+
+        <path d="M18,10 C52,-22 76,-56 78,-82 C46,-76 18,-48 0,-6 Z" fill="url(#petalMid)" stroke="#fffaf0" stroke-width="0.95" stroke-opacity="0.64"/>
+        <path d="M70,-72 C46,-46 26,-24 10,0" fill="none" stroke="#b096be" stroke-width="0.65" stroke-opacity="0.28"/>
+
+        <path d="M-8,18 C-48,26 -96,24 -122,12 C-98,-26 -54,-34 -6,-2 Z" fill="url(#petalMid)" stroke="#fffef9" stroke-width="0.95" stroke-opacity="0.6"/>
+        <path d="M-112,8 C-78,-4 -44,-2 -12,10" fill="none" stroke="#a28ab8" stroke-width="0.7" stroke-opacity="0.28"/>
+
+        <path d="M8,18 C48,26 98,24 124,14 C98,-26 54,-34 6,-2 Z" fill="url(#petalMid)" stroke="#fff8e8" stroke-width="0.95" stroke-opacity="0.62"/>
+        <path d="M114,10 C78,-2 44,0 12,10" fill="none" stroke="#b194ba" stroke-width="0.7" stroke-opacity="0.28"/>
+
+        <path d="M-10,24 C-38,56 -64,68 -78,64 C-74,34 -50,8 -10,2 Z" fill="url(#petalMid)" stroke="#fdf7ff" stroke-width="0.85" stroke-opacity="0.54"/>
+        <path d="M10,24 C38,56 66,68 80,62 C76,34 52,8 10,2 Z" fill="url(#petalMid)" stroke="#fff7e6" stroke-width="0.85" stroke-opacity="0.56"/>
+      </g>
+
+      <ellipse cx="0" cy="14" rx="52" ry="32" fill="url(#cupThroat)"/>
+      <ellipse class="stamen-glow" cx="0" cy="4" rx="64" ry="44" fill="url(#stamenHalo)"/>
+
+      <g class="stamen-glow">
+        <g fill="none" stroke-linecap="round">
+          <path d="M-2,24 Q-28,0 -34,-24" stroke="#f7d88e" stroke-width="1.05" opacity="0.82"/>
+          <path d="M-2,24 Q-20,-4 -26,-34" stroke="#fff1c4" stroke-width="1.0" opacity="0.88"/>
+          <path d="M-1,24 Q-12,-8 -16,-40" stroke="#ffe599" stroke-width="1.05" opacity="0.84"/>
+          <path d="M0,24 Q-6,-10 -6,-42" stroke="#fff5d1" stroke-width="1.0" opacity="0.9"/>
+          <path d="M0,24 Q6,-10 7,-42" stroke="#ffeaab" stroke-width="1.05" opacity="0.88"/>
+          <path d="M1,24 Q14,-8 18,-38" stroke="#fff1c2" stroke-width="1.0" opacity="0.84"/>
+          <path d="M2,24 Q22,-4 28,-32" stroke="#ffd97a" stroke-width="1.05" opacity="0.82"/>
+          <path d="M2,24 Q30,2 38,-22" stroke="#f5cb6e" stroke-width="1.0" opacity="0.78"/>
+          <path d="M-4,24 Q-36,10 -44,-8" stroke="#f4c76e" stroke-width="0.95" opacity="0.72"/>
+          <path d="M4,24 Q38,10 46,-6" stroke="#f5cb6e" stroke-width="0.95" opacity="0.72"/>
+          <path d="M-3,24 Q-22,4 -30,-16" stroke="#fff0be" stroke-width="0.85" opacity="0.76"/>
+          <path d="M3,24 Q22,4 30,-16" stroke="#ffe7a6" stroke-width="0.85" opacity="0.76"/>
+          <path d="M-2,24 Q-14,0 -18,-26" stroke="#ffefba" stroke-width="0.9" opacity="0.8"/>
+          <path d="M2,24 Q14,0 18,-26" stroke="#ffe396" stroke-width="0.9" opacity="0.8"/>
+        </g>
+
+        <g fill="#ffe07c">
+          <ellipse cx="-34.5" cy="-25" rx="2.6" ry="1.5" transform="rotate(-38 -34.5 -25)"/>
+          <ellipse cx="-26.5" cy="-35" rx="2.7" ry="1.55" transform="rotate(-28 -26.5 -35)"/>
+          <ellipse cx="-16" cy="-41" rx="2.6" ry="1.5" transform="rotate(-18 -16 -41)"/>
+          <ellipse cx="-6" cy="-43" rx="2.6" ry="1.55" transform="rotate(-6 -6 -43)"/>
+          <ellipse cx="7.5" cy="-43" rx="2.6" ry="1.55" transform="rotate(8 7.5 -43)"/>
+          <ellipse cx="18.5" cy="-39" rx="2.7" ry="1.5" transform="rotate(20 18.5 -39)"/>
+          <ellipse cx="28.5" cy="-33" rx="2.6" ry="1.5" transform="rotate(30 28.5 -33)"/>
+          <ellipse cx="38.5" cy="-23" rx="2.6" ry="1.5" transform="rotate(40 38.5 -23)"/>
+          <ellipse cx="-44.5" cy="-8.5" rx="2.4" ry="1.4" transform="rotate(-52 -44.5 -8.5)"/>
+          <ellipse cx="46.5" cy="-6.5" rx="2.4" ry="1.4" transform="rotate(52 46.5 -6.5)"/>
+          <ellipse cx="-30.5" cy="-16.5" rx="2.2" ry="1.3" transform="rotate(-34 -30.5 -16.5)"/>
+          <ellipse cx="30.5" cy="-16.5" rx="2.2" ry="1.3" transform="rotate(34 30.5 -16.5)"/>
+          <ellipse cx="-18" cy="-27" rx="2.2" ry="1.3" transform="rotate(-18 -18 -27)"/>
+          <ellipse cx="18" cy="-27" rx="2.2" ry="1.3" transform="rotate(18 18 -27)"/>
+        </g>
+
+        <g fill="#fffbe6">
+          <circle cx="-26.5" cy="-35.3" r="0.95"/>
+          <circle cx="-6" cy="-43.3" r="1.05"/>
+          <circle cx="7.5" cy="-43.3" r="1.05"/>
+          <circle cx="18.5" cy="-39.3" r="0.95"/>
+          <circle cx="-16" cy="-41.3" r="0.95"/>
+        </g>
+
+        <path d="M0,26 Q-1,4 -1,-17" fill="none" stroke="#fff6d4" stroke-width="2.4" stroke-linecap="round"/>
+        <g transform="translate(-1, -18)" stroke="#fff6cc" stroke-width="1.55" stroke-linecap="round">
+          <line x1="0" y1="0" x2="0" y2="-11"/>
+          <line x1="0" y1="0" x2="-9" y2="-7"/>
+          <line x1="0" y1="0" x2="9" y2="-7"/>
+          <line x1="0" y1="0" x2="-11" y2="1"/>
+          <line x1="0" y1="0" x2="11" y2="1"/>
+          <line x1="0" y1="0" x2="-7" y2="7"/>
+          <line x1="0" y1="0" x2="7" y2="7"/>
+          <circle cx="0" cy="0" r="2.8" fill="#ffeb99" stroke="none"/>
+        </g>
+      </g>
+
+      <g class="petal-front-sway">
+        <path d="M-76,22 C-58,8 -28,12 -2,26 C-12,56 -22,74 -34,82 C-56,74 -70,50 -76,22 Z" fill="url(#petalFront)" stroke="#fffdf5" stroke-width="1" stroke-opacity="0.72"/>
+        <path d="M-70,22 C-50,12 -26,16 -6,28" fill="none" stroke="#fffaf0" stroke-width="1.3" stroke-opacity="0.78"/>
+        <path d="M-40,70 C-34,54 -26,38 -16,24" fill="none" stroke="#684c88" stroke-width="0.65" stroke-opacity="0.28"/>
+
+        <path d="M78,20 C60,8 28,12 2,26 C12,56 22,74 36,82 C58,74 72,50 78,20 Z" fill="url(#petalFront)" stroke="#fffaf0" stroke-width="1" stroke-opacity="0.74"/>
+        <path d="M72,20 C52,12 26,16 6,28" fill="none" stroke="#fff6e0" stroke-width="1.4" stroke-opacity="0.82"/>
+        <path d="M40,70 C34,54 26,38 16,24" fill="none" stroke="#6d5088" stroke-width="0.65" stroke-opacity="0.28"/>
+
+        <path d="M-44,30 C-18,16 18,16 46,30 C44,62 24,84 0,90 C-24,84 -44,62 -44,30 Z" fill="url(#petalFrontLip)" stroke="#fffdf7" stroke-width="1.15" stroke-opacity="0.8"/>
+        <path d="M-40,30 C-16,18 16,18 42,30" fill="none" stroke="#fffbe8" stroke-width="1.65" stroke-opacity="0.88"/>
+        <path d="M0,26 C0,48 0,68 0,86" fill="none" stroke="#6a4e8c" stroke-width="0.65" stroke-opacity="0.24"/>
+
+        <g transform="translate(21, 60)">
+          <ellipse cx="0" cy="1.8" rx="4.2" ry="2.2" fill="#2c1644" opacity="0.45"/>
+          <ellipse cx="0" cy="0" rx="3.4" ry="3.8" fill="#fff7e6" opacity="0.82"/>
+          <ellipse cx="-0.9" cy="-1.2" rx="1.2" ry="1.4" fill="#ffffff"/>
+          <circle cx="1.0" cy="1.4" r="1.1" fill="#ffd973" opacity="0.75"/>
+        </g>
+        <g class="dew-glint">
+          <path d="M21,50 L22.1,58.8 L30.8,60 L22.1,61.2 L21,70 L19.9,61.2 L11.2,60 L19.9,58.8 Z" fill="#fff8dc" opacity="0.85"/>
+        </g>
+      </g>
+
+      <ellipse class="front-light" cx="0" cy="24" rx="108" ry="66" fill="url(#warmScatter)" style="mix-blend-mode:screen"/>
+    </g>
+  </g>
+
+  <g transform="translate(635, 316) rotate(-15)">
+    <path class="orbit-trace" d="M 250 0 A 250 128 0 0 1 -250 0" fill="none" stroke="url(#orbitGradFront)" stroke-width="1.25" stroke-dasharray="3 8"/>
+    <g class="vis-f d14"><g class="orbit-node d14"><circle cx="-6" cy="0" r="1.9" fill="url(#trailOrb)" opacity="0.06"/></g></g>
+    <g class="vis-f d13"><g class="orbit-node d13"><circle cx="-6" cy="0" r="2.3" fill="url(#trailOrb)" opacity="0.08"/></g></g>
+    <g class="vis-f d12"><g class="orbit-node d12"><circle cx="-6" cy="0" r="2.7" fill="url(#trailOrb)" opacity="0.11"/></g></g>
+    <g class="vis-f d11"><g class="orbit-node d11"><circle cx="-6" cy="0" r="3.2" fill="url(#trailOrb)" opacity="0.14"/><circle cx="-5" cy="4.8" r="0.75" fill="#ffd878" opacity="0.32"/></g></g>
+    <g class="vis-f d10"><g class="orbit-node d10"><circle cx="-6" cy="0" r="3.6" fill="url(#trailOrb)" opacity="0.17"/></g></g>
+    <g class="vis-f d9"><g class="orbit-node d9"><circle cx="-6" cy="0" r="4.1" fill="url(#trailOrb)" opacity="0.21"/><circle cx="-3" cy="-5.2" r="0.85" fill="#fff4d1" opacity="0.40"/></g></g>
+    <g class="vis-f d8"><g class="orbit-node d8"><circle cx="-6" cy="0" r="4.7" fill="url(#trailOrb)" opacity="0.25"/></g></g>
+    <g class="vis-f d7"><g class="orbit-node d7"><circle cx="-6" cy="0" r="5.4" fill="url(#trailOrb)" opacity="0.30"/><circle cx="-4" cy="6.8" r="0.95" fill="#ffd870" opacity="0.48"/></g></g>
+    <g class="vis-f d6"><g class="orbit-node d6"><circle cx="-6" cy="0" r="6.2" fill="url(#trailOrb)" opacity="0.35"/></g></g>
+    <g class="vis-f d5"><g class="orbit-node d5"><circle cx="-6" cy="0" r="7.0" fill="url(#trailOrb)" opacity="0.42"/><circle cx="-5" cy="-7" r="1.15" fill="#ffe9a6" opacity="0.58"/></g></g>
+    <g class="vis-f d4"><g class="orbit-node d4"><circle cx="-6" cy="0" r="7.9" fill="url(#trailOrb)" opacity="0.49"/></g></g>
+    <g class="vis-f d3"><g class="orbit-node d3"><circle cx="-6" cy="0" r="9.0" fill="url(#trailOrb)" opacity="0.58"/><circle cx="-3" cy="5.5" r="1.1" fill="#ffd978" opacity="0.68"/></g></g>
+    <g class="vis-f d2"><g class="orbit-node d2"><circle cx="-6" cy="0" r="10.4" fill="url(#trailOrb)" opacity="0.68"/><circle cx="-4" cy="-6" r="1.3" fill="#fff3c7" opacity="0.76"/></g></g>
+    <g class="vis-f d1"><g class="orbit-node d1"><circle cx="-6" cy="0" r="12" fill="url(#trailOrb)" opacity="0.78"/></g></g>
+    <g class="vis-f">
+      <g class="orbit-node">
+        <use href="#fireflySprite"/>
+      </g>
+    </g>
+  </g>
+
+  <g>
+    <circle class="mote m-1"  cx="512" cy="242" r="4.8" fill="url(#moteGold)"/>
+    <circle class="mote m-2"  cx="556" cy="192" r="3.4" fill="url(#motePearl)"/>
+    <circle class="mote m-3"  cx="704" cy="186" r="4.2" fill="url(#moteGold)"/>
+    <circle class="mote m-4"  cx="792" cy="222" r="3.2" fill="url(#moteGold)"/>
+    <circle class="mote m-5"  cx="858" cy="316" r="4.6" fill="url(#moteGold)"/>
+    <circle class="mote m-6"  cx="816" cy="382" r="3.6" fill="url(#motePearl)"/>
+    <circle class="mote m-7"  cx="738" cy="434" r="4.4" fill="url(#moteGold)"/>
+    <circle class="mote m-8"  cx="448" cy="356" r="3.8" fill="url(#moteGold)"/>
+    <circle class="mote m-9"  cx="412" cy="438" r="4.0" fill="url(#motePearl)"/>
+    <circle class="mote m-10" cx="508" cy="458" r="3.2" fill="url(#moteGold)"/>
+    <circle class="mote m-11" cx="628" cy="158" r="3.6" fill="url(#motePearl)"/>
+    <circle class="mote m-12" cx="668" cy="252" r="2.8" fill="url(#moteGold)"/>
+    <circle class="mote m-13" cx="578" cy="396" r="3.0" fill="url(#moteGold)"/>
+    <circle class="mote m-14" cx="928" cy="264" r="3.4" fill="url(#motePearl)"/>
+    <circle class="mote m-15" cx="964" cy="368" r="4.0" fill="url(#moteGold)"/>
+    <circle class="mote m-16" cx="358" cy="296" r="3.2" fill="url(#motePearl)"/>
+    <circle class="mote m-4"  cx="296" cy="386" r="2.8" fill="url(#moteGold)"/>
+    <circle class="mote m-7"  cx="898" cy="472" r="3.6" fill="url(#moteGold)"/>
+    <circle class="mote m-11" cx="764" cy="518" r="2.9" fill="url(#motePearl)"/>
+    <circle class="mote m-2"  cx="482" cy="542" r="3.1" fill="url(#moteGold)"/>
+    <circle class="mote m-13" cx="1032" cy="238" r="3.2" fill="url(#moteGold)"/>
+    <circle class="mote m-6"  cx="212" cy="348" r="2.8" fill="url(#motePearl)"/>
+  </g>
+
+  <g filter="url(#softSilhouette)" fill="#070212" opacity="0.72">
+    <path d="M1215,690 C1185,552 1170,428 1192,292 C1216,422 1228,554 1235,690 Z"/>
+    <path d="M1142,690 C1116,608 1068,546 998,504 C1062,556 1094,616 1106,690 Z"/>
+    <path d="M-15,690 C28,622 92,582 178,566 C98,598 52,638 24,690 Z"/>
+  </g>
+
+  <rect width="1200" height="675" fill="url(#vignette)" pointer-events="none"/>
+
+  <g>
+    <g class="title-group">
+      <text x="88" y="140" font-family="'New York', Georgia, 'Times New Roman', serif" font-size="66" font-weight="400" letter-spacing="2.2" fill="url(#titleFill)" filter="url(#titleGlow)">Night Bloom</text>
+    </g>
+    <line class="rule-line" x1="90" y1="161" x2="232" y2="161" stroke="url(#ruleGrad)" stroke-width="1.3" stroke-linecap="round"/>
+    <g class="caption-group">
+      <text x="91" y="198" font-family="Georgia, 'New York', 'Times New Roman', serif" font-size="24" font-style="italic" font-weight="400" letter-spacing="1.4" fill="#f3d287">One small light.</text>
+    </g>
+  </g>
+</svg>

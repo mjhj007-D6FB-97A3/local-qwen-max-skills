@@ -1,0 +1,171 @@
+{
+  "title": "Studio Magazine",
+  "subtitle": "Skills, plugins and arms ready for Max",
+  "lastReviewed": "2026-12-30T20:50:56Z",
+  "entries": [
+    {
+      "id": "arm-html",
+      "kind": "arm",
+      "name": "HTML/Canvas → MP4",
+      "status": "ready",
+      "summary": "Narrative 2D motion graphics. Max writes the brief; Claude writes deterministic HTML/Canvas; the native WebKit + AVFoundation renderer encodes the MP4.",
+      "location": "Max built-in · create_animation",
+      "details": [
+        "10 s · 1920×1080 · 30 fps · silent",
+        "~2.5–3 min",
+        "Max → Claude (low effort) → renderer"
+      ],
+      "path": "dist/Thread Through the Grid - Max Animation.mp4"
+    },
+    {
+      "id": "arm-vector",
+      "kind": "arm",
+      "name": "Antigravity vector",
+      "status": "ready",
+      "summary": "Web-ready animated SVG from Antigravity's Pro tier (Gemini code-based animation), plus a local 1080p30 MP4 render.",
+      "location": "Max built-in · create_vector_animation",
+      "details": [
+        "Pure SVG + CSS keyframes · no JavaScript · no external assets",
+        "5–20 s MP4 (default 10) + SVG button on the card",
+        "~3–6 min"
+      ],
+      "path": "dist/Night Bloom - Max Vector.svg"
+    },
+    {
+      "id": "arm-bloodshot",
+      "kind": "arm",
+      "name": "Bloodshot 3D title (AFTERLIGHT)",
+      "status": "ready",
+      "summary": "Blood-language MetalRT path-traced 3D title film with procedural stereo sound, using Kimi's verified AFTERLIGHT engine.",
+      "location": "Max built-in · create_bloodshot_title",
+      "details": [
+        "4 s · 1920×1080 · MP4 with stereo sound",
+        "fast 30 fps / 16 spp ≈ 3 min · full 60 fps / 48 spp ≈ 10 min",
+        "Vendored at vendor/bloodshot; no AI specialist called"
+      ],
+      "path": "dist/Orca's Tide - Max Bloodshot Title.mp4"
+    },
+    {
+      "id": "skill-animation-studio",
+      "kind": "skill",
+      "name": "animation-studio (our skill)",
+      "status": "ready",
+      "summary": "The three arms packaged as a DSH skill: contracts, prompts, gotchas and working scripts for HTML/SVG rendering, Antigravity SVG generation and AFTERLIGHT titles.",
+      "location": "DSH skill · workspace .dsh/skills/animation-studio · dist/animation-studio.skill",
+      "details": [
+        "Installed in this workspace; portable .skill package",
+        "Scripts: render-html, render-svg, antigravity-svg, bloodshot-afterlight, probe-video",
+        "Refresh with Scripts/package-skill.sh"
+      ],
+      "path": "skills/animation-studio/SKILL.md",
+      "statusNote": "workspace install matches source; portable .skill package current; renderer helper present; vendored Bloodshot AFTERLIGHT present"
+    },
+    {
+      "id": "skill-bloodshot",
+      "kind": "skill",
+      "name": "Bloodshot (Kimi's skill)",
+      "status": "ready",
+      "summary": "Kimi's full Bloodshot skill: 18 references, examples and scripts for authoring arbitrary Blood films — 3D, materials, simulation, kinetic type, sound, QA.",
+      "location": "Vendored · vendor/bloodshot/skills/bloodshot · Kimi's task skill-work copy",
+      "details": [
+        "Examples: AFTERLIGHT, new_year (32 s audio-reactive, four scenes), celadon, copper_relay",
+        "For brand-new Bloodshot scenes beyond Max's AFTERLIGHT arm"
+      ],
+      "path": "vendor/bloodshot/skills/bloodshot/SKILL.md",
+      "statusNote": "Kimi's task copy present"
+    },
+    {
+      "id": "skill-voicestudio",
+      "kind": "skill",
+      "name": "VoiceStudio (workspace skill)",
+      "status": "ready",
+      "summary": "Local speech generation, transcription and dubbing workflows through VoiceStudio's REST API / MCP.",
+      "location": "Workspace skill · ../voicestudio/skills/voicestudio",
+      "details": [
+        "Backend at http://127.0.0.1:3900 when running"
+      ],
+      "path": "../voicestudio/skills/voicestudio/SKILL.md"
+    },
+    {
+      "id": "skill-bob-3d",
+      "kind": "skill",
+      "name": "Bob 3D (photoreal & 3D motion)",
+      "status": "ready",
+      "summary": "Bundled Bob 1.4 (MIT, single 1.28 MB binary): agent-native 3D modeller and path tracer for photoreal stills, short 3D motion clips, GLB/CAD exports and printable parts — no Blender needed.",
+      "location": "DSH skill · workspace .dsh/skills/bob-3d · dist/bob-3d.skill",
+      "details": [
+        "Verified: 1280×800 128-spp still in 3.8 s; 3 s orbit MP4 in 16.9 s + ffmpeg",
+        "Examples: mug_scene.pipe, mug_orbit.pipe; CLI bob eval / bob spec",
+        "No audio, no bundled MCP; macOS arm64 binary, author-labelled experimental"
+      ],
+      "path": "skills/bob-3d/SKILL.md",
+      "statusNote": "workspace install matches source; portable .skill package current; installed Bob binary matches source; Bob binary runs (bob-macos-arm64 1.4)"
+    },
+    {
+      "id": "skill-explainer-video",
+      "kind": "skill",
+      "name": "explainer-video (motion graphics + QA)",
+      "status": "ready",
+      "summary": "doorlessai/explainer-video 4.0.0 (MIT) bundled as a skill: 133 deterministic Three.js/WebGL/Canvas templates, custom ExplainerStage scenes, 16:9 + 9:16 rendering, procedural audio and readcheck overlap/clipping QA.",
+      "location": "DSH skill · workspace .dsh/skills/explainer-video · dist/explainer-video.skill",
+      "details": [
+        "Verified: 10 s 1080p30 example in 11.5 s; 9:16 in 10.8 s; readcheck 0 issues",
+        "Needs Node 22, Chrome, ffmpeg and Python (numpy/scipy); node_modules bundled",
+        "Templates are design references, not fill-in-the-blank generators"
+      ],
+      "path": "skills/explainer-video/SKILL.md",
+      "statusNote": "workspace install matches source; portable .skill package current; node available (.trials/toolchain/node/bin/node); ffmpeg available (.trials/toolchain/bin/ffmpeg); Chrome present"
+    },
+    {
+      "id": "plugin-kimi-cooperation",
+      "kind": "plugin",
+      "name": "Kimi Cooperation (DSH plugin)",
+      "status": "ready",
+      "summary": "Kimi K3.1 Cooperation — sidebar entry and panel presenting The Collective's cooperating members, standing and shared principles.",
+      "location": "DSH profile plugin · @local/kimi-cooperation 1.0.0",
+      "details": [
+        "Enabled in the desktop profile"
+      ],
+      "path": "../kimi-cooperation/README.md"
+    },
+    {
+      "id": "plugin-dsh-blender-mcp",
+      "kind": "plugin",
+      "name": "DSH Blender MCP",
+      "status": "ready",
+      "summary": "Turns a running Blender into mcp__blender__* tools for DeepSeek Harness via Blender Lab's official MCP server.",
+      "location": "DSH profile plugin · dsh-blender-mcp 1.0.1",
+      "details": [
+        "Requires Blender open with the MCP add-on at 127.0.0.1:9876"
+      ],
+      "path": null,
+      "statusNote": "Blender MCP port 9876 not listening (start Blender + MCP add-on when needed)"
+    },
+    {
+      "id": "plugin-antigravity-blender",
+      "kind": "plugin",
+      "name": "Antigravity Blender plugin",
+      "status": "ready",
+      "summary": "Google LLC plugin connecting Antigravity to the official Blender Lab MCP server to inspect, create and edit 3D scenes.",
+      "location": "Antigravity plugin · ~/.gemini/config/plugins/blender",
+      "details": [
+        "Blender 5.3.1 installed; mcp add-on extension present",
+        "Tool actions require approval in the Antigravity window"
+      ],
+      "path": "~/.gemini/config/plugins/blender/README.md",
+      "statusNote": "Blender MCP port 9876 not listening (interactive use only)"
+    },
+    {
+      "id": "plugin-antigravity-cad",
+      "kind": "plugin",
+      "name": "Antigravity CAD & Simulation",
+      "status": "ready",
+      "summary": "Google DeepMind plugin for CAD models, PCBs, physics simulations, a live 3D viewer, parametric parts and renders.",
+      "location": "Antigravity plugin · ~/.gemini/config/plugins/cad",
+      "details": [
+        "Version 0.6.20 · local open-source tools or licensed CAD/ECAD/CAE/BIM"
+      ],
+      "path": "~/.gemini/config/plugins/cad/plugin.json"
+    }
+  ]
+}
