@@ -106,3 +106,17 @@ local templates and say so on the card; the HTML/Canvas arm (Claude-only) will r
 auth error. To re-authenticate, run Claude Code's `/login` with
 `CLAUDE_CONFIG_DIR=$HOME/Documents/deepseek-harness/default-workspace/.claude-config` using the
 bundled CLI at `~/Library/Application Support/Claude/claude-code/<version>/<hash>/claude.app/Contents/MacOS/claude`.
+
+### Morning follow-up (31 Dec 2026)
+
+Claude was signed back in at 09:13 UTC. On macOS the interactive CLI writes fresh tokens to the
+Keychain item `Claude Code-credentials-<first 8 hex of sha256(CLAUDE_CONFIG_DIR)>` (for the
+workspace `.claude-config` that is `Claude Code-credentials-0ba8d9f4`), not to the credential file.
+`SpecialistService.ensureClaudeCredentialsFile()` now recovers that login into
+`.claude-config/.credentials.json` (mode 0600) only when the file is missing or expired; a valid
+file is never overwritten and `MAX_CLAUDE_CREDENTIALS` is left alone (unit-tested). With Claude
+signed in, the bespoke paths were verified live: Bob still 42.3 s and orbit 74.2 s; a 438-line
+Claude pixelcore scene through Max (4 s MP4 + GIF); HTML/Canvas arm 169.7 s with `QA passed`;
+combined smoke 10/10 PASS with `scene by Claude Opus; contributors=Claude`. The QA repair round
+was not triggered because the live film passed QA first time; warning detection is covered by
+the live fixtures. Suite: 131 tests (121 run + 10 opt-in skipped).
